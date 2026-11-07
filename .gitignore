@@ -1,0 +1,33 @@
+# Godot generated cache and export credentials
+/.godot/
+/android/
+/build/
+/builds/
+/exports/
+export_credentials.cfg
+
+# Local assistant tools, settings, logs, and recovery files
+/.codex/
+/.agents/
+/.godot-mcp/
+/addons/godot_mcp/
+/tmp/
+/temp/
+*.log
+*.tmp
+*.bak
+*.blend1
+*.blend2
+
+# Local editor and operating system files
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local secrets
+.env
+.env.*
+!.env.example
+/.aws/

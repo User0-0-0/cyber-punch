@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://o8e6eaqn0uq3"]
+
+[node name="Player" type="CharacterBody3D" unique_id=517059145]
+
+[node name="Skeleton3D" type="Skeleton3D" parent="." unique_id=2132936949]
