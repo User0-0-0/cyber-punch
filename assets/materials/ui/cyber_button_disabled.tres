@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://2xsnksl6122e"]
+
+[sub_resource type="Shader" id="Shader_disabled_glow"]
+code = "shader_type canvas_item;
+render_mode unshaded;
+
+void fragment() {
+	float brightness = dot(COLOR.rgb, vec3(0.2126, 0.7152, 0.0722));
+	COLOR.rgb = vec3(brightness * 0.72);
+}
+"
+
+[resource]
+shader = SubResource("Shader_disabled_glow")

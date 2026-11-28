@@ -1,0 +1,110 @@
+[gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://0k1rsuwjccr7"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_basic_attack_1"]
+animation = &"boxing/jab"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_basic_attack_2"]
+animation = &"boxing/cross"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_block"]
+animation = &"boxing/highguard"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_lower_body"]
+filter_enabled = true
+filters = ["metarig/Skeleton3D:Bone.004", "metarig/Skeleton3D:Bone.005", "metarig/Skeleton3D:Bone.006", "metarig/Skeleton3D:Bone.007", "metarig/Skeleton3D:foot.L", "metarig/Skeleton3D:foot.R", "metarig/Skeleton3D:heel.02.L", "metarig/Skeleton3D:heel.02.R", "metarig/Skeleton3D:pelvis.L", "metarig/Skeleton3D:pelvis.R", "metarig/Skeleton3D:shin.L", "metarig/Skeleton3D:shin.R", "metarig/Skeleton3D:thigh.L", "metarig/Skeleton3D:thigh.R", "metarig/Skeleton3D:toe.L", "metarig/Skeleton3D:toe.R"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_combat_stance"]
+animation = &"main/stance"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_walk"]
+animation = &"main/walk"
+use_custom_timeline = true
+timeline_length = 0.75
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_combat_walk"]
+nodes/output/position = Vector2(460, 120)
+nodes/Stance/node = SubResource("AnimationNodeAnimation_combat_stance")
+nodes/Stance/position = Vector2(40, 40)
+nodes/Walk/node = SubResource("AnimationNodeAnimation_walk")
+nodes/Walk/position = Vector2(40, 190)
+nodes/LowerBody/node = SubResource("AnimationNodeBlend2_lower_body")
+nodes/LowerBody/position = Vector2(240, 100)
+node_connections = [&"output", 0, &"LowerBody", &"LowerBody", 0, &"Stance", &"LowerBody", 1, &"Walk"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_death"]
+animation = &"main/death"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dodge"]
+animation = &"boxing/dodge"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_heavy_attack"]
+animation = &"boxing/uppercut"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hurt"]
+animation = &"main/hurt"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
+animation = &"main/stance"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_neutral_idle"]
+animation = &"main/idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_start"]
+advance_mode = 2
+
+[sub_resource type="Curve" id="Curve_transition_ease"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_attack"]
+xfade_time = 0.1
+xfade_curve = SubResource("Curve_transition_ease")
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_return"]
+xfade_time = 0.15
+xfade_curve = SubResource("Curve_transition_ease")
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_defense"]
+xfade_time = 0.14
+xfade_curve = SubResource("Curve_transition_ease")
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_release"]
+xfade_time = 0.16
+xfade_curve = SubResource("Curve_transition_ease")
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_7khn4"]
+states/basic_attack_1/node = SubResource("AnimationNodeAnimation_basic_attack_1")
+states/basic_attack_1/position = Vector2(520, 80)
+states/basic_attack_2/node = SubResource("AnimationNodeAnimation_basic_attack_2")
+states/basic_attack_2/position = Vector2(520, 220)
+states/block/node = SubResource("AnimationNodeAnimation_block")
+states/block/position = Vector2(780, 80)
+states/combat_walk/node = SubResource("AnimationNodeBlendTree_combat_walk")
+states/combat_walk/position = Vector2(260, 360)
+states/death/node = SubResource("AnimationNodeAnimation_death")
+states/death/position = Vector2(780, 500)
+states/dodge/node = SubResource("AnimationNodeAnimation_dodge")
+states/dodge/position = Vector2(780, 220)
+states/heavy_attack/node = SubResource("AnimationNodeAnimation_heavy_attack")
+states/heavy_attack/position = Vector2(520, 360)
+states/hurt/node = SubResource("AnimationNodeAnimation_hurt")
+states/hurt/position = Vector2(520, 500)
+states/idle/node = SubResource("AnimationNodeAnimation_idle")
+states/idle/position = Vector2(260, 220)
+states/neutral_idle/node = SubResource("AnimationNodeAnimation_neutral_idle")
+states/neutral_idle/position = Vector2(0, 220)
+states/walk/node = SubResource("AnimationNodeAnimation_walk")
+states/walk/position = Vector2(0, 360)
+transitions = ["Start", "neutral_idle", SubResource("Transition_start"), "idle", "basic_attack_1", SubResource("Transition_attack"), "basic_attack_1", "idle", SubResource("Transition_return"), "idle", "basic_attack_2", SubResource("Transition_attack"), "basic_attack_2", "idle", SubResource("Transition_return"), "idle", "heavy_attack", SubResource("Transition_attack"), "heavy_attack", "idle", SubResource("Transition_return"), "idle", "block", SubResource("Transition_defense"), "block", "idle", SubResource("Transition_release"), "idle", "dodge", SubResource("Transition_defense"), "dodge", "idle", SubResource("Transition_return"), "neutral_idle", "walk", SubResource("Transition_defense"), "walk", "neutral_idle", SubResource("Transition_defense"), "neutral_idle", "idle", SubResource("Transition_defense"), "idle", "neutral_idle", SubResource("Transition_defense"), "idle", "combat_walk", SubResource("Transition_defense"), "combat_walk", "idle", SubResource("Transition_defense"), "walk", "combat_walk", SubResource("Transition_defense"), "combat_walk", "walk", SubResource("Transition_defense"), "walk", "idle", SubResource("Transition_defense")]
+graph_offset = Vector2(-40, 81)
+
+[resource]
+nodes/output/position = Vector2(528, 128)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_7khn4")
+nodes/StateMachine/position = Vector2(208, 128)
+node_connections = [&"output", 0, &"StateMachine"]

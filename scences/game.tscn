@@ -1,3 +1,16 @@
 [gd_scene format=3 uid="uid://bau6d5m2vpuqk"]
 
+[ext_resource type="Script" uid="uid://73jh54oa4lux" path="res://scripts/game.gd" id="1_lbs7c"]
+[ext_resource type="Script" uid="uid://cc33tej6ap4k4" path="res://scripts/pause_menu.gd" id="2_pause_menu"]
+[ext_resource type="PackedScene" uid="uid://brnqh1rwbe8tv" path="res://scences/game_menu.tscn" id="3_game_menu"]
+
 [node name="Game" type="Node3D" unique_id=455939460]
+script = ExtResource("1_lbs7c")
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1391971789]
+process_mode = 3
+layer = 10
+visible = false
+script = ExtResource("2_pause_menu")
+
+[node name="game_menu" parent="PauseMenu" unique_id=1403207568 instance=ExtResource("3_game_menu")]

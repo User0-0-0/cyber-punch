@@ -1,0 +1,694 @@
+[gd_scene format=3 uid="uid://btvmy5ff32os0"]
+
+[ext_resource type="Shader" uid="uid://cubonkyja70kg" path="res://assets/shaders/arena/M_WallCircuitCorners.gdshader" id="1_wall"]
+[ext_resource type="Shader" uid="uid://dp41tjaqs6cot" path="res://assets/shaders/arena/M_GridDepth.gdshader" id="2_void"]
+[ext_resource type="PackedScene" uid="uid://o8e6eaqn0uq3" path="res://scences/player.tscn" id="3_player"]
+[ext_resource type="Script" uid="uid://d1d0vyrh5voev" path="res://scripts/tutorial_level.gd" id="4_tutorial"]
+[ext_resource type="PackedScene" path="res://scences/system_status.tscn" id="5_combat_guide"]
+[ext_resource type="PackedScene" path="res://scences/tutorial_locked_wall.tscn" id="6_locked_wall"]
+[ext_resource type="Shader" path="res://assets/shaders/arena/M_CeilingPyramid.gdshader" id="8_pyramid"]
+[ext_resource type="PackedScene" path="res://scences/tutorial_ring.tscn" id="9_tutorial_ring"]
+[ext_resource type="AudioStreamMP3" path="res://assets/audio/tutorial_music.mp3" id="music"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_key_pressed"]
+bg_color = Color(0.012, 0.028, 0.078, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.08, 0.24, 0.65, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Environment" id="Environment_corridor"]
+background_mode = 1
+background_color = Color(0.009, 0.008, 0.014, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.78, 0.83, 1, 1)
+ambient_light_energy = 0.65
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_light_void"]
+render_priority = 0
+shader = ExtResource("2_void")
+shader_parameter/cell_size = 0.5
+shader_parameter/line_width = 0.016
+shader_parameter/base_color = Color(0.6, 0.72, 0.9, 1)
+shader_parameter/line_color = Color(0.64, 0.76, 0.92, 1)
+shader_parameter/line_energy = 0.55
+shader_parameter/point_color = Color(0.82, 0.9, 1, 1)
+shader_parameter/point_radius = 0.025
+shader_parameter/point_energy = 1.0
+shader_parameter/glow_radius = 0.1
+shader_parameter/glow_strength = 0.17
+shader_parameter/grid_offset = Vector2(0, 0)
+shader_parameter/flicker_enabled = false
+shader_parameter/flicker_speed = 0.8
+shader_parameter/flicker_strength = 0.45
+shader_parameter/depth_layers = 6
+shader_parameter/layer_spacing = 1.25
+shader_parameter/depth_strength = 0.34
+shader_parameter/depth_falloff = 0.48
+shader_parameter/arena_center = Vector2(0, -0.3)
+shader_parameter/arena_half_size = Vector2(2, 20.7)
+shader_parameter/edge_fade = 0.2
+shader_parameter/void_background = 0.12
+
+[sub_resource type="BoxMesh" id="BoxMesh_corridor_floor"]
+size = Vector3(4.4, 0.2, 40.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape_corridor_floor"]
+size = Vector3(4.4, 0.2, 40.45)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dark_void"]
+render_priority = 0
+shader = ExtResource("2_void")
+shader_parameter/cell_size = 1.0
+shader_parameter/line_width = 0.012
+shader_parameter/base_color = Color(0.06, 0.045, 0.085, 1)
+shader_parameter/line_color = Color(0.11, 0.13, 0.2, 1)
+shader_parameter/line_energy = 0.25
+shader_parameter/point_color = Color(0.19, 0.21, 0.32, 1)
+shader_parameter/point_radius = 0.024
+shader_parameter/point_energy = 0.5
+shader_parameter/glow_radius = 0.18
+shader_parameter/glow_strength = 0.1
+shader_parameter/grid_offset = Vector2(0, 0)
+shader_parameter/flicker_enabled = false
+shader_parameter/flicker_speed = 0.8
+shader_parameter/flicker_strength = 0.45
+shader_parameter/depth_layers = 5
+shader_parameter/layer_spacing = 1.25
+shader_parameter/depth_strength = 0.24
+shader_parameter/depth_falloff = 0.48
+shader_parameter/arena_center = Vector2(0, 0)
+shader_parameter/arena_half_size = Vector2(2, 20)
+shader_parameter/edge_fade = 0.6
+shader_parameter/void_background = 0.02
+
+[sub_resource type="BoxMesh" id="BoxMesh_horizontal"]
+size = Vector3(4.4, 0.2, 40.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape_horizontal"]
+size = Vector3(4.4, 0.2, 40.4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_red_walls"]
+render_priority = 0
+shader = ExtResource("1_wall")
+shader_parameter/cell_size = 0.5
+shader_parameter/grid_offset = Vector2(0, 0)
+shader_parameter/room_offset = Vector2(0, 0)
+shader_parameter/floor_y = 0.0
+shader_parameter/wall_height = 45.0
+shader_parameter/wall_start = -20.0
+shader_parameter/wall_span = 40.0
+shader_parameter/top_clearance_cells = 10
+shader_parameter/min_width_cells = 4
+shader_parameter/max_width_cells = 9
+shader_parameter/min_height_cells = 40
+shader_parameter/max_height_cells = 80
+shader_parameter/pattern_seed = 7.0
+shader_parameter/border_width = 0.025
+shader_parameter/trace_width = 0.018
+shader_parameter/bend_size = 0.35
+shader_parameter/terminal_radius = 0.045
+shader_parameter/halo_radius = 0.08
+shader_parameter/halo_strength = 0.22
+shader_parameter/base_color = Color(0.18, 0.026, 0.038, 1)
+shader_parameter/neon_color = Color(1, 0.055, 0.095, 1)
+shader_parameter/terminal_color = Color(1, 0.38, 0.29, 1)
+shader_parameter/neon_energy = 1.6
+shader_parameter/terminal_energy = 3.0
+shader_parameter/pulse_speed = 1.4
+shader_parameter/pulse_spacing = 4.0
+shader_parameter/pulse_length = 0.6
+shader_parameter/pulse_energy = 5.0
+shader_parameter/trace_idle_energy = 0.55
+shader_parameter/flicker_enabled = true
+shader_parameter/flicker_speed = 0.8
+shader_parameter/flicker_strength = 0.45
+shader_parameter/depth_layers = 2
+shader_parameter/layer_spacing = 2.0
+shader_parameter/depth_strength = 0.12
+shader_parameter/depth_falloff = 0.6
+shader_parameter/void_background = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_side"]
+size = Vector3(0.2, 45, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape_side"]
+size = Vector3(0.2, 45, 40)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_red_ends"]
+render_priority = 0
+shader = ExtResource("1_wall")
+shader_parameter/cell_size = 0.5
+shader_parameter/grid_offset = Vector2(0, 0)
+shader_parameter/room_offset = Vector2(0, 0)
+shader_parameter/floor_y = 0.0
+shader_parameter/wall_height = 45.0
+shader_parameter/wall_start = -2.0
+shader_parameter/wall_span = 4.0
+shader_parameter/top_clearance_cells = 10
+shader_parameter/min_width_cells = 4
+shader_parameter/max_width_cells = 9
+shader_parameter/min_height_cells = 40
+shader_parameter/max_height_cells = 80
+shader_parameter/pattern_seed = 7.0
+shader_parameter/border_width = 0.025
+shader_parameter/trace_width = 0.018
+shader_parameter/bend_size = 0.35
+shader_parameter/terminal_radius = 0.045
+shader_parameter/halo_radius = 0.08
+shader_parameter/halo_strength = 0.22
+shader_parameter/base_color = Color(0.18, 0.026, 0.038, 1)
+shader_parameter/neon_color = Color(1, 0.055, 0.095, 1)
+shader_parameter/terminal_color = Color(1, 0.38, 0.29, 1)
+shader_parameter/neon_energy = 1.6
+shader_parameter/terminal_energy = 3.0
+shader_parameter/pulse_speed = 1.4
+shader_parameter/pulse_spacing = 4.0
+shader_parameter/pulse_length = 0.6
+shader_parameter/pulse_energy = 5.0
+shader_parameter/trace_idle_energy = 0.55
+shader_parameter/flicker_enabled = true
+shader_parameter/flicker_speed = 0.8
+shader_parameter/flicker_strength = 0.45
+shader_parameter/depth_layers = 1
+shader_parameter/layer_spacing = 2.0
+shader_parameter/depth_strength = 0.28
+shader_parameter/depth_falloff = 0.6
+shader_parameter/void_background = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_arena_entrance_header"]
+size = Vector3(4.4, 21, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape_arena_entrance_header"]
+size = Vector3(4.4, 21, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_end"]
+size = Vector3(4.4, 45, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_end"]
+size = Vector3(4.4, 45, 0.2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_key_released"]
+bg_color = Color(0.026, 0.066, 0.15, 0.93)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15, 0.61, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_movement_track"]
+bg_color = Color(0.024, 0.052, 0.12, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.12, 0.32, 0.6, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_movement_fill"]
+bg_color = Color(0.15, 0.61, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="Theme" id="Theme_movement_practice"]
+HBoxContainer/constants/separation = 8
+Label/colors/font_color = Color(0.86, 0.94, 1, 1)
+Label/font_sizes/font_size = 24
+Label/styles/normal = SubResource("StyleBoxFlat_key_released")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_movement_track")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_movement_fill")
+VBoxContainer/constants/separation = 8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_arena_floor"]
+shader = ExtResource("2_void")
+shader_parameter/cell_size = 0.5
+shader_parameter/line_width = 0.016
+shader_parameter/base_color = Color(0.6, 0.72, 0.9, 1)
+shader_parameter/line_color = Color(0.64, 0.76, 0.92, 1)
+shader_parameter/line_energy = 0.55
+shader_parameter/point_color = Color(0.82, 0.9, 1, 1)
+shader_parameter/point_radius = 0.025
+shader_parameter/point_energy = 1.0
+shader_parameter/glow_radius = 0.1
+shader_parameter/glow_strength = 0.17
+shader_parameter/flicker_enabled = false
+shader_parameter/depth_strength = 0.34
+shader_parameter/arena_center = Vector2(0, -30.25)
+shader_parameter/arena_half_size = Vector2(10.25, 10.25)
+shader_parameter/edge_fade = 0.2
+shader_parameter/void_background = 0.12
+
+[sub_resource type="BoxMesh" id="BoxMesh_arena_floor"]
+size = Vector3(20.5, 0.25, 20.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape_arena_floor"]
+size = Vector3(20.5, 0.25, 20.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape_arena_floor_hazard"]
+size = Vector3(20.5, 0.4, 20.25)
+
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_room_wall"]
+shader = ExtResource("1_wall")
+shader_parameter/room_offset = Vector2(0, -30.25)
+shader_parameter/cell_size = 0.5
+shader_parameter/wall_height = 24.0
+shader_parameter/wall_start = -10.0
+shader_parameter/wall_span = 20.0
+shader_parameter/top_clearance_cells = 5
+shader_parameter/min_width_cells = 4
+shader_parameter/max_width_cells = 9
+shader_parameter/min_height_cells = 20
+shader_parameter/max_height_cells = 40
+shader_parameter/base_color = Color(0.18, 0.026, 0.038, 1)
+shader_parameter/neon_color = Color(1, 0.055, 0.095, 1)
+shader_parameter/terminal_color = Color(1, 0.38, 0.29, 1)
+shader_parameter/depth_layers = 2
+shader_parameter/depth_strength = 0.12
+shader_parameter/void_background = 0.15
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_room_ceiling"]
+shader = ExtResource("8_pyramid")
+shader_parameter/pyramid_center = Vector2(0, -30.25)
+shader_parameter/pyramid_half_size = Vector2(10, 10)
+shader_parameter/pyramid_depth = 11.2
+shader_parameter/surface_inset = 0.06
+shader_parameter/base_color = Color(0.035, 0.009, 0.014, 1)
+shader_parameter/terrace_color = Color(0.2, 0.035, 0.05, 1)
+shader_parameter/edge_color = Color(1, 0.055, 0.095, 1)
+shader_parameter/edge_width = 0.025
+
+[sub_resource type="BoxMesh" id="BoxMesh_room_ceiling"]
+size = Vector3(20.5, 0.25, 20.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_room_ceiling"]
+size = Vector3(20.5, 0.25, 20.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_room_wall"]
+size = Vector3(20.5, 24, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape_room_wall"]
+size = Vector3(20.5, 24, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_room_entrance"]
+size = Vector3(8.25, 24, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape_room_entrance"]
+size = Vector3(8.25, 24, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_room_lintel"]
+size = Vector3(4, 19.5, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape_room_lintel"]
+size = Vector3(4, 19.5, 0.25)
+
+[node name="tutorial_level" type="Node3D" unique_id=1762039594]
+script = ExtResource("4_tutorial")
+pressed_key_style = SubResource("StyleBoxFlat_key_pressed")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("music")
+autoplay = true
+bus = &"Music"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=737011936]
+environment = SubResource("Environment_corridor")
+
+[node name="Corridor" type="Node3D" parent="." unique_id=1749489920]
+
+[node name="Floor" type="StaticBody3D" parent="Corridor" unique_id=1748199091]
+position = Vector3(0, -0.1, -0.025)
+
+[node name="Mesh" type="MeshInstance3D" parent="Corridor/Floor" unique_id=773405498]
+material_override = SubResource("ShaderMaterial_light_void")
+mesh = SubResource("BoxMesh_corridor_floor")
+
+[node name="Collision" type="CollisionShape3D" parent="Corridor/Floor" unique_id=1023960979]
+shape = SubResource("BoxShape_corridor_floor")
+
+[node name="Ceiling" type="StaticBody3D" parent="Corridor" unique_id=1992955662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 45.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Corridor/Ceiling" unique_id=1235756921]
+material_override = SubResource("ShaderMaterial_dark_void")
+mesh = SubResource("BoxMesh_horizontal")
+
+[node name="Collision" type="CollisionShape3D" parent="Corridor/Ceiling" unique_id=821029816]
+shape = SubResource("BoxShape_horizontal")
+
+[node name="LeftWall" type="StaticBody3D" parent="Corridor" unique_id=1284553550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 22.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Corridor/LeftWall" unique_id=223797617]
+material_override = SubResource("ShaderMaterial_red_walls")
+mesh = SubResource("BoxMesh_side")
+
+[node name="Collision" type="CollisionShape3D" parent="Corridor/LeftWall" unique_id=145062486]
+shape = SubResource("BoxShape_side")
+
+[node name="RightWall" type="StaticBody3D" parent="Corridor" unique_id=1059121021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 22.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Corridor/RightWall" unique_id=803355349]
+material_override = SubResource("ShaderMaterial_red_walls")
+mesh = SubResource("BoxMesh_side")
+
+[node name="Collision" type="CollisionShape3D" parent="Corridor/RightWall" unique_id=1952461276]
+shape = SubResource("BoxShape_side")
+
+[node name="ArenaBarrier" parent="Corridor" unique_id=1088219565 instance=ExtResource("6_locked_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20.1)
+
+[node name="ArenaEntranceHeader" type="StaticBody3D" parent="Corridor" unique_id=393611159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 34.5, -20.125)
+
+[node name="Mesh" type="MeshInstance3D" parent="Corridor/ArenaEntranceHeader" unique_id=1179452258]
+material_override = SubResource("ShaderMaterial_red_ends")
+mesh = SubResource("BoxMesh_arena_entrance_header")
+
+[node name="Collision" type="CollisionShape3D" parent="Corridor/ArenaEntranceHeader" unique_id=1692313248]
+shape = SubResource("BoxShape_arena_entrance_header")
+
+[node name="EntranceWall" type="StaticBody3D" parent="Corridor" unique_id=1020221521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.5, 20.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Corridor/EntranceWall" unique_id=282766901]
+material_override = SubResource("ShaderMaterial_red_ends")
+mesh = SubResource("BoxMesh_end")
+
+[node name="Collision" type="CollisionShape3D" parent="Corridor/EntranceWall" unique_id=262621202]
+shape = SubResource("BoxShape_end")
+
+[node name="Partitions" type="Node3D" parent="Corridor" unique_id=951903496]
+
+[node name="Partition1" parent="Corridor/Partitions" unique_id=461536502 instance=ExtResource("6_locked_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+
+[node name="Partition2" parent="Corridor/Partitions" unique_id=1814122002 instance=ExtResource("6_locked_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="Partition3" parent="Corridor/Partitions" unique_id=1712049806 instance=ExtResource("6_locked_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Partition4" parent="Corridor/Partitions" unique_id=210552596 instance=ExtResource("6_locked_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+
+[node name="FightRoom" type="Node3D" parent="."]
+position = Vector3(0, 0, -30.25)
+
+[node name="Floor" type="StaticBody3D" parent="FightRoom"]
+position = Vector3(0, -0.125, -0.125)
+
+[node name="Mesh" type="MeshInstance3D" parent="FightRoom/Floor"]
+material_override = SubResource("ShaderMaterial_arena_floor")
+mesh = SubResource("BoxMesh_arena_floor")
+
+[node name="Collision" type="CollisionShape3D" parent="FightRoom/Floor"]
+shape = SubResource("BoxShape_arena_floor")
+
+[node name="FloorHazard" type="Area3D" parent="FightRoom/Floor"]
+position = Vector3(0, -0.035, 0)
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="Collision" type="CollisionShape3D" parent="FightRoom/Floor/FloorHazard"]
+shape = SubResource("BoxShape_arena_floor_hazard")
+
+[node name="Ceiling" type="StaticBody3D" parent="FightRoom"]
+position = Vector3(0, 24.125, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FightRoom/Ceiling"]
+material_override = SubResource("ShaderMaterial_room_ceiling")
+mesh = SubResource("BoxMesh_room_ceiling")
+
+[node name="Collision" type="CollisionShape3D" parent="FightRoom/Ceiling"]
+shape = SubResource("BoxShape_room_ceiling")
+
+[node name="FarWall" type="StaticBody3D" parent="FightRoom"]
+position = Vector3(0, 12, -10.125)
+
+[node name="Mesh" type="MeshInstance3D" parent="FightRoom/FarWall"]
+material_override = SubResource("ShaderMaterial_room_wall")
+mesh = SubResource("BoxMesh_room_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="FightRoom/FarWall"]
+shape = SubResource("BoxShape_room_wall")
+
+[node name="LeftWall" type="StaticBody3D" parent="FightRoom"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -10.125, 12, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FightRoom/LeftWall"]
+material_override = SubResource("ShaderMaterial_room_wall")
+mesh = SubResource("BoxMesh_room_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="FightRoom/LeftWall"]
+shape = SubResource("BoxShape_room_wall")
+
+[node name="RightWall" type="StaticBody3D" parent="FightRoom"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.125, 12, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FightRoom/RightWall"]
+material_override = SubResource("ShaderMaterial_room_wall")
+mesh = SubResource("BoxMesh_room_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="FightRoom/RightWall"]
+shape = SubResource("BoxShape_room_wall")
+
+[node name="EntranceLeft" type="StaticBody3D" parent="FightRoom"]
+position = Vector3(-6.125, 12, 10.125)
+
+[node name="Mesh" type="MeshInstance3D" parent="FightRoom/EntranceLeft"]
+material_override = SubResource("ShaderMaterial_room_wall")
+mesh = SubResource("BoxMesh_room_entrance")
+
+[node name="Collision" type="CollisionShape3D" parent="FightRoom/EntranceLeft"]
+shape = SubResource("BoxShape_room_entrance")
+
+[node name="EntranceRight" type="StaticBody3D" parent="FightRoom"]
+position = Vector3(6.125, 12, 10.125)
+
+[node name="Mesh" type="MeshInstance3D" parent="FightRoom/EntranceRight"]
+material_override = SubResource("ShaderMaterial_room_wall")
+mesh = SubResource("BoxMesh_room_entrance")
+
+[node name="Collision" type="CollisionShape3D" parent="FightRoom/EntranceRight"]
+shape = SubResource("BoxShape_room_entrance")
+
+[node name="EntranceLintel" type="StaticBody3D" parent="FightRoom"]
+position = Vector3(0, 14.25, 10.125)
+
+[node name="Mesh" type="MeshInstance3D" parent="FightRoom/EntranceLintel"]
+material_override = SubResource("ShaderMaterial_room_wall")
+mesh = SubResource("BoxMesh_room_lintel")
+
+[node name="Collision" type="CollisionShape3D" parent="FightRoom/EntranceLintel"]
+shape = SubResource("BoxShape_room_lintel")
+
+[node name="RingSpotLight" type="SpotLight3D" parent="FightRoom"]
+position = Vector3(0, 23.9, 0.25)
+rotation = Vector3(-1.5707963, 0, 0)
+light_color = Color(0.9, 0.95, 1, 1)
+light_energy = 8.0
+spot_range = 32.5
+spot_attenuation = 0.65
+spot_angle = 33.0
+spot_angle_attenuation = 0.65
+
+[node name="BattleRing" parent="." node_paths=PackedStringArray("floor_hazard") instance=ExtResource("9_tutorial_ring")]
+position = Vector3(0, -0.0809301, -30)
+floor_hazard = NodePath("../FightRoom/Floor/FloorHazard")
+
+[node name="PhaseMarkers" type="Node3D" parent="." unique_id=1840216305]
+
+[node name="Phase2" type="Marker3D" parent="PhaseMarkers" unique_id=1961872437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.5)
+
+[node name="Phase3" type="Marker3D" parent="PhaseMarkers" unique_id=1845083072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
+
+[node name="Phase4" type="Marker3D" parent="PhaseMarkers" unique_id=1889339832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.5)
+
+[node name="Phase5" type="Marker3D" parent="PhaseMarkers" unique_id=77147348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.5)
+
+[node name="Player" parent="." unique_id=1515363598 instance=ExtResource("3_player")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.1, 18)
+
+[node name="EnemySpawns" type="Node3D" parent="." unique_id=1243627016]
+
+[node name="Phase2" type="Marker3D" parent="EnemySpawns" unique_id=1735386923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 6.75)
+
+[node name="Phase3" type="Marker3D" parent="EnemySpawns" unique_id=1821523319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.9536369)
+
+[node name="Phase4" type="Marker3D" parent="EnemySpawns" unique_id=364343461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -6.44)
+
+[node name="Phase5" type="Marker3D" parent="EnemySpawns" unique_id=1485434886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -14.44)
+
+[node name="Fight" type="Marker3D" parent="EnemySpawns"]
+position = Vector3(0, 0.1, -39.25)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=25154930]
+layer = 2
+
+[node name="CombatGuide" parent="UI" unique_id=1209156127 instance=ExtResource("5_combat_guide")]
+visible = false
+window_title = "Combat Guide"
+align_right = true
+message = "move - W A S D"
+status_color = 3
+
+[node name="MovementPractice" type="VBoxContainer" parent="UI" unique_id=2544568]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -86.0
+offset_top = -160.0
+offset_right = 86.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme = SubResource("Theme_movement_practice")
+
+[node name="W" type="Label" parent="UI/MovementPractice" unique_id=487273231]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "W"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BottomRow" type="HBoxContainer" parent="UI/MovementPractice" unique_id=1144278604]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="A" type="Label" parent="UI/MovementPractice/BottomRow" unique_id=234882034]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="S" type="Label" parent="UI/MovementPractice/BottomRow" unique_id=1857359794]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+text = "S"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="D" type="Label" parent="UI/MovementPractice/BottomRow" unique_id=1493296944]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+text = "D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Progress" type="ProgressBar" parent="UI/MovementPractice" unique_id=618121635]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+mouse_filter = 2
+max_value = 3.0
+step = 0.0
+show_percentage = false
+
+[node name="AttackPractice" type="VBoxContainer" parent="UI" unique_id=2135475002]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -86.0
+offset_top = -100.0
+offset_right = 86.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme = SubResource("Theme_movement_practice")
+
+[node name="Buttons" type="HBoxContainer" parent="UI/AttackPractice" unique_id=191491484]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="LMB" type="Label" parent="UI/AttackPractice/Buttons" unique_id=309592442]
+custom_minimum_size = Vector2(82, 52)
+layout_mode = 2
+text = "LMB"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RMB" type="Label" parent="UI/AttackPractice/Buttons" unique_id=1688018703]
+custom_minimum_size = Vector2(82, 52)
+layout_mode = 2
+text = "RMB"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MMB" type="Label" parent="UI/AttackPractice/Buttons" unique_id=1701585370]
+visible = false
+custom_minimum_size = Vector2(82, 52)
+layout_mode = 2
+text = "MMB"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Shift" type="Label" parent="UI/AttackPractice/Buttons" unique_id=523295287]
+visible = false
+custom_minimum_size = Vector2(82, 52)
+layout_mode = 2
+text = "Shift"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ctrl" type="Label" parent="UI/AttackPractice/Buttons" unique_id=1223905736]
+visible = false
+custom_minimum_size = Vector2(82, 52)
+layout_mode = 2
+text = "Ctrl"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Progress" type="ProgressBar" parent="UI/AttackPractice" unique_id=1120123926]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+mouse_filter = 2
+max_value = 6.0
+step = 1.0
+show_percentage = false
+
+[node name="DefenseProgress" type="ProgressBar" parent="UI/AttackPractice" unique_id=906367477]
+visible = false
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+mouse_filter = 2
+max_value = 3.0
+step = 1.0
+show_percentage = false

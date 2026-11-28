@@ -10,6 +10,11 @@ export_credentials.cfg
 /.codex/
 /.agents/
 /.godot-mcp/
+/.godot-mcp-validation/
+__godot_mcp_validate*.gd
+__godot_mcp_validate*.gd.uid
+godot_mcp_validate*.gd
+godot_mcp_validate*.gd.uid
 /addons/godot_mcp/
 /tmp/
 /temp/
@@ -31,3 +36,9 @@ Desktop.ini
 .env.*
 !.env.example
 /.aws/
+.godot-mcp/runtime/
+.godot-mcp/sessions/
+.godot-mcp/generated/
+.godot-mcp/config.json
+.godot-mcp/addon-backups/
+.godot-mcp/upgrade-backups/

@@ -1,5 +1,290 @@
 [gd_scene format=3 uid="uid://o8e6eaqn0uq3"]
 
-[node name="Player" type="CharacterBody3D" unique_id=517059145]
+[ext_resource type="Script" uid="uid://bwpjkjjdtmwn7" path="res://scripts/player.gd" id="1_7khn4"]
+[ext_resource type="PackedScene" uid="uid://bhpam1yp0wmon" path="res://assets/models/player/player_animatinos.glb" id="1_hqvp4"]
+[ext_resource type="Script" uid="uid://eg1xyel2mon3" path="res://scripts/combat_zone.gd" id="2_3j5lm"]
+[ext_resource type="AnimationLibrary" uid="uid://7l8resw6y86l" path="res://assets/animations/player/main_animation_library.tres" id="3_main_library"]
+[ext_resource type="Script" uid="uid://bt6f251jijjmq" path="res://scripts/strike_tracing.gd" id="4_u4p4d"]
+[ext_resource type="Script" uid="uid://dgn2fbgosj256" path="res://scripts/animation_control.gd" id="6_animation_control"]
+[ext_resource type="AnimationNodeBlendTree" uid="uid://0k1rsuwjccr7" path="res://assets/animations/player/fighter_animation_tree.tres" id="7_fighter_animation_tree"]
+[ext_resource type="PackedScene" path="res://scences/player_hud.tscn" id="8_player_hud"]
+[ext_resource type="AnimationLibrary" uid="uid://qwrjn7dpgvpl" path="res://assets/animations/player/boxing_animation_library.tres" id="9_boxing_library"]
+[ext_resource type="AnimationLibrary" uid="uid://cyxjsv8lotnyw" path="res://assets/animations/player/muay_thai_animation_library.tres" id="10_muay_thai_library"]
+[ext_resource type="AnimationLibrary" path="res://assets/animations/player/taekwondo_animation_library.tres" id="11_taekwondo_library"]
+[ext_resource type="AnimationLibrary" uid="uid://6t85ea07nn0j" path="res://assets/animations/player/karate_animation_library.tres" id="karate_library"]
+[ext_resource type="AnimationLibrary" uid="uid://lmytkvt8npmp" path="res://assets/animations/player/kickboxing_animation_library.tres" id="kickboxing_library"]
+[ext_resource type="AnimationLibrary" uid="uid://g8cx5gairpim" path="res://assets/animations/player/kung_fu_animation_library.tres" id="kung_fu_library"]
 
-[node name="Skeleton3D" type="Skeleton3D" parent="." unique_id=2132936949]
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(0.79422, 2.2700806, 0.42430115)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_strike"]
+radius = 0.1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+radius = 0.150504
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
+radius = 0.19091797
+height = 0.7418976
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_57qmd"]
+radius = 0.053222656
+height = 0.35661316
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yf5fn"]
+radius = 0.07080078
+height = 0.34118652
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_shin"]
+radius = 0.075
+height = 0.38
+
+[node name="Player" type="CharacterBody3D" unique_id=517059145 groups=["player"]]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_7khn4")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1567930828]
+active = false
+root_node = NodePath("../player_animatinos")
+tree_root = ExtResource("7_fighter_animation_tree")
+anim_player = NodePath("../player_animatinos/AnimationPlayer")
+parameters/StateMachine/combat_walk/LowerBody/blend_amount = 1.0
+script = ExtResource("6_animation_control")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1090226220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.006362915, 1.0779114, 0.113456726)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="Node" type="Node" parent="." unique_id=2020502291]
+script = ExtResource("4_u4p4d")
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="." unique_id=1433090570]
+enabled = false
+shape = SubResource("SphereShape3D_strike")
+target_position = Vector3(0, 0, 0)
+collision_mask = 4
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="player_animatinos" parent="." unique_id=1039168898 instance=ExtResource("1_hqvp4")]
+
+[node name="Skeleton3D" parent="player_animatinos/metarig" parent_id_path=PackedInt32Array(1039168898, 170930449) index="0" unique_id=1582445214]
+bones/0/position = Vector3(-0.36737868, 1.697508, 0.2569086)
+bones/1/position = Vector3(0.009411335, 1.6279508, 0.52125704)
+bones/2/position = Vector3(0.28984043, 1.0147709, 0.23346247)
+bones/3/position = Vector3(-0.3730322, 1.195213, -0.1164913)
+bones/4/position = Vector3(0.015048131, 0.237947, 0.69945884)
+bones/5/position = Vector3(-0.2709937, 0.36305177, 0.21928465)
+bones/6/position = Vector3(-0.17047456, 0.150392, -0.135713)
+bones/7/position = Vector3(0.15349376, 0.14353679, 0.27842426)
+bones/8/position = Vector3(-0.020451734, 0.96171045, 0.049633816)
+bones/8/rotation = Quaternion(0.1227015, -0.21949032, 0.027837403, 0.96746755)
+bones/11/rotation = Quaternion(-0.06447639, 9.075983e-09, -3.4995e-09, 0.99791926)
+bones/12/rotation = Quaternion(-0.07746415, -1.53101e-08, 2.5817708e-09, 0.99699515)
+bones/13/rotation = Quaternion(0.0016271492, 6.9319115e-09, 3.873184e-12, 0.9999987)
+bones/17/rotation = Quaternion(-0.10482702, 0.30268726, -0.8097453, 0.49163428)
+bones/18/rotation = Quaternion(0.70669144, 0.2120078, 0.37597984, 0.560606)
+bones/19/rotation = Quaternion(-0.021142911, -0.6001224, -0.09604009, 0.7938404)
+bones/20/rotation = Quaternion(-0.017245691, 0.7221958, 0.11398918, 0.68201345)
+bones/21/rotation = Quaternion(0.7349222, 0.050743487, -0.068703085, 0.67275137)
+bones/22/rotation = Quaternion(0.78821754, -0.031800482, -0.108052544, 0.6050013)
+bones/23/rotation = Quaternion(0.6283501, -0.04702484, -0.17572455, 0.75636345)
+bones/24/rotation = Quaternion(0.46588746, 0.6367877, 0.06964108, 0.61041003)
+bones/25/rotation = Quaternion(0.337585, -0.014254336, -0.10447683, 0.9353705)
+bones/26/rotation = Quaternion(0.24633135, -0.08322262, -0.053629193, 0.96411556)
+bones/28/rotation = Quaternion(0.73126405, -0.030875921, -0.11903742, 0.67091703)
+bones/29/rotation = Quaternion(0.62664086, -0.00041500106, -0.18200406, 0.757757)
+bones/30/rotation = Quaternion(0.6976159, -0.06984986, -0.34578857, 0.6236052)
+bones/32/rotation = Quaternion(0.70334685, -0.11033465, -0.26592278, 0.64993423)
+bones/33/rotation = Quaternion(0.53286487, 0.0074197697, -0.29666713, 0.79245746)
+bones/34/rotation = Quaternion(0.65688646, -0.055232823, -0.5341836, 0.52924234)
+bones/36/rotation = Quaternion(0.59835374, -0.15715654, -0.25022286, 0.7447571)
+bones/37/rotation = Quaternion(0.66226757, 0.0046726093, -0.4159439, 0.6231938)
+bones/38/rotation = Quaternion(0.59845805, -0.06420084, -0.45800647, 0.6541837)
+bones/40/rotation = Quaternion(-0.007832329, -0.27782655, 0.7727885, 0.5705691)
+bones/41/rotation = Quaternion(0.8550212, 0.020013982, -0.059608825, 0.514767)
+bones/44/rotation = Quaternion(0.65429044, 0.0607724, 0.18978658, 0.7295148)
+bones/45/rotation = Quaternion(0.6815923, 0.10147848, 0.34837237, 0.6354296)
+bones/46/rotation = Quaternion(0.4808956, 0.092952326, 0.46746707, 0.73591715)
+bones/47/rotation = Quaternion(0.07210011, -0.62890077, -0.21471304, 0.74376315)
+bones/48/rotation = Quaternion(0.39655802, 0.0419225, 0.04432491, 0.9159802)
+bones/49/rotation = Quaternion(0.29073367, -0.10739816, -0.000505805, 0.95075727)
+bones/51/rotation = Quaternion(0.6600452, 0.010695814, 0.098847955, 0.74461734)
+bones/52/rotation = Quaternion(0.74723667, 0.04765817, 0.20985153, 0.62875146)
+bones/53/rotation = Quaternion(0.56639546, 0.028698888, 0.26878947, 0.7785402)
+bones/55/rotation = Quaternion(0.6577649, 0.027105538, 0.0854809, 0.7478661)
+bones/56/rotation = Quaternion(0.77730596, -0.019898817, 0.19671598, 0.5972457)
+bones/57/rotation = Quaternion(0.70414895, -0.07082659, 0.1663604, 0.6866455)
+bones/59/rotation = Quaternion(0.48767635, 0.21870586, 0.15379459, 0.8310757)
+bones/60/rotation = Quaternion(0.6609744, -0.03748806, 0.38469437, 0.64320904)
+bones/61/rotation = Quaternion(0.51056707, 0.08051057, 0.33533978, 0.78764623)
+bones/62/rotation = Quaternion(0.20127104, 0.066950224, -0.011807555, 0.9771736)
+bones/63/rotation = Quaternion(-0.09462076, 0.06780308, -0.019695409, 0.99300647)
+bones/64/rotation = Quaternion(-0.09355356, 0.057862602, -0.005446386, 0.9939166)
+bones/65/rotation = Quaternion(0.94788486, 0.07984281, -0.07547776, 0.29906934)
+bones/66/rotation = Quaternion(0.3078984, 0.002994613, 0.0076864613, 0.95138353)
+bones/67/rotation = Quaternion(-0.45942315, -0.013392965, -0.008591829, 0.88807505)
+bones/69/rotation = Quaternion(-0.039489273, 0.91418695, -0.40272674, 0.022670731)
+bones/70/rotation = Quaternion(0.98255503, -0.0691298, -0.05267664, 0.16441375)
+bones/71/rotation = Quaternion(0.30277172, -0.0033609378, -0.038764875, 0.9522686)
+bones/72/rotation = Quaternion(-0.5033869, 0.06333608, 0.031136114, 0.86117405)
+bones/73/rotation = Quaternion(-0.60559183, 0.68738765, -0.26504603, -0.3008443)
+bones/74/rotation = Quaternion(0.06051906, 0.914101, -0.40021753, -0.024139762)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="player_animatinos/metarig/Skeleton3D" index="0" unique_id=2008534342]
+transform = Transform3D(0.99862295, -9.313226e-09, -0.05246181, -2.9802322e-08, 0.99999994, 5.9604645e-08, 0.052461937, 7.4505806e-08, 0.9986226, -0.04876438, 1.7331104, 0.12391553)
+bone_name = "spine.006"
+bone_idx = 64
+
+[node name="HeadZone" type="Area3D" parent="player_animatinos/metarig/Skeleton3D/BoneAttachment3D" unique_id=1355079734 node_paths=PackedStringArray("fighter")]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("2_3j5lm")
+kind = 0
+fighter = NodePath("../../../../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player_animatinos/metarig/Skeleton3D/BoneAttachment3D/HeadZone" unique_id=672382512]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, -7.1054274e-15, 0, 0, 1, 0, 0.080415726, -1.1175871e-08)
+shape = SubResource("SphereShape3D_g4v7s")
+
+[node name="BoneAttachment3D2" type="BoneAttachment3D" parent="player_animatinos/metarig/Skeleton3D" index="1" unique_id=1828938970]
+transform = Transform3D(0.9020982, 0.012324437, -0.43135482, -1.87659e-08, 0.99959195, 0.028559832, 0.4315309, -0.025763705, 0.9017302, -0.041726176, 1.4175105, 0.0941072)
+bone_name = "spine.003"
+bone_idx = 13
+
+[node name="TorsoZone" type="Area3D" parent="player_animatinos/metarig/Skeleton3D/BoneAttachment3D2" unique_id=386557361 node_paths=PackedStringArray("fighter")]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("2_3j5lm")
+fighter = NodePath("../../../../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player_animatinos/metarig/Skeleton3D/BoneAttachment3D2/TorsoZone" unique_id=60729807]
+transform = Transform3D(1, 9.033829e-08, 0, 8.754432e-08, 0.99999964, 3.7252903e-09, 5.9604645e-08, 2.4214387e-07, 0.9999999, -3.7252903e-09, -0.16900718, 0.028301671)
+shape = SubResource("CapsuleShape3D_g4v7s")
+
+[node name="BoneAttachment3D3" type="BoneAttachment3D" parent="player_animatinos/metarig/Skeleton3D" index="2" unique_id=521567624]
+transform = Transform3D(-0.81499076, -0.25374562, -0.5209638, -0.38165185, 0.91154397, 0.1530675, 0.43604124, 0.32357535, -0.83974236, 0.08540452, 1.3543936, 0.42458647)
+bone_name = "forearm.L"
+bone_idx = 18
+
+[node name="LeftElbowPoint" type="Marker3D" parent="player_animatinos/metarig/Skeleton3D/BoneAttachment3D3" unique_id=1469651612]
+
+[node name="Forearm_LZone" type="Area3D" parent="player_animatinos/metarig/Skeleton3D/BoneAttachment3D3" unique_id=1526967154 node_paths=PackedStringArray("fighter")]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("2_3j5lm")
+kind = 2
+fighter = NodePath("../../../../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player_animatinos/metarig/Skeleton3D/BoneAttachment3D3/Forearm_LZone" unique_id=1928632755]
+transform = Transform3D(1, -2.9802322e-08, 2.9802322e-08, -2.9802322e-08, 1, 5.9604645e-08, 0, 1.4901161e-08, 0.99999976, -1.7881393e-07, 0.14301366, 0)
+shape = SubResource("CapsuleShape3D_57qmd")
+
+[node name="BoneAttachment3D4" type="BoneAttachment3D" parent="player_animatinos/metarig/Skeleton3D" index="3" unique_id=428903209]
+transform = Transform3D(-0.7318892, 0.25671154, 0.63121897, 0.3397857, 0.940432, 0.011510372, -0.5906639, 0.22290358, -0.7755191, -0.4442635, 1.4179416, 0.19108474)
+bone_name = "forearm.R"
+bone_idx = 41
+
+[node name="RightElbowPoint" type="Marker3D" parent="player_animatinos/metarig/Skeleton3D/BoneAttachment3D4" unique_id=371044058]
+
+[node name="Forearm_RZone" type="Area3D" parent="player_animatinos/metarig/Skeleton3D/BoneAttachment3D4" unique_id=736333486 node_paths=PackedStringArray("fighter")]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("2_3j5lm")
+kind = 2
+fighter = NodePath("../../../../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player_animatinos/metarig/Skeleton3D/BoneAttachment3D4/Forearm_RZone" unique_id=379668499]
+transform = Transform3D(0.99999946, 0, 2.9802322e-08, 1.4901161e-08, 1, 0, -2.9802322e-08, 0, 1, 5.9604645e-08, 0.16510046, -2.5331974e-07)
+shape = SubResource("CapsuleShape3D_yf5fn")
+
+[node name="BoneAttachment3D5" type="BoneAttachment3D" parent="player_animatinos/metarig/Skeleton3D" index="5" unique_id=1944698804]
+transform = Transform3D(-0.67916286, -0.4363546, 0.590197, -0.069106385, 0.8385398, 0.54044, -0.73072714, 0.32626036, -0.59966, 0.009329356, 1.6276827, 0.5215972)
+bone_name = "hand.L"
+bone_idx = 19
+
+[node name="LeftFirstPoint_Fist" type="Marker3D" parent="player_animatinos/metarig/Skeleton3D/BoneAttachment3D5" unique_id=1038288877]
+
+[node name="BoneAttachment3D6" type="BoneAttachment3D" parent="player_animatinos/metarig/Skeleton3D" index="6" unique_id=978886038]
+transform = Transform3D(-0.5212612, 0.079104125, 0.849723, 0.45160225, 0.87042356, 0.19600321, -0.72411454, 0.4859059, -0.4894417, -0.36785194, 1.6978662, 0.25743315)
+bone_name = "hand.R"
+bone_idx = 42
+
+[node name="RightFirstPoint_Fist" type="Marker3D" parent="player_animatinos/metarig/Skeleton3D/BoneAttachment3D6" unique_id=651325488]
+
+[node name="BoneAttachment3D7" type="BoneAttachment3D" parent="player_animatinos/metarig/Skeleton3D" index="7" unique_id=1623451722]
+transform = Transform3D(0.99862295, -9.313226e-09, -0.05246181, -2.9802322e-08, 0.99999994, 5.9604645e-08, 0.052461937, 7.4505806e-08, 0.9986226, -0.04876438, 1.7331104, 0.12391553)
+bone_name = "spine.006"
+bone_idx = 64
+
+[node name="FirstPersonCamera" type="Camera3D" parent="player_animatinos/metarig/Skeleton3D/BoneAttachment3D7" unique_id=1884720783]
+transform = Transform3D(-0.8940104, 4.826882e-09, -0.046966176, -2.944299e-08, 0.89524335, 5.18875e-08, 0.04696629, -6.7046415e-08, -0.89401084, -0.0040409006, -0.016584635, 0.14247033)
+current = true
+fov = 85.0
+near = 0.03
+
+[node name="PlayerHUD" parent="player_animatinos/metarig/Skeleton3D/BoneAttachment3D7/FirstPersonCamera" unique_id=713582944 instance=ExtResource("8_player_hud")]
+unique_name_in_owner = true
+
+[node name="LeftFootAttachment" type="BoneAttachment3D" parent="player_animatinos/metarig/Skeleton3D" index="8" unique_id=676902325]
+transform = Transform3D(0.9554506, -0.05973831, 0.2890424, 0.1463554, -0.75453365, -0.6397333, 0.25630882, 0.65353644, -0.7121771, 0.15343189, 0.14331192, 0.27840894)
+bone_name = "foot.L"
+bone_idx = 67
+
+[node name="LeftFootPoint" type="Marker3D" parent="player_animatinos/metarig/Skeleton3D/LeftFootAttachment" unique_id=1339341077]
+
+[node name="RightFootAttachment" type="BoneAttachment3D" parent="player_animatinos/metarig/Skeleton3D" index="9" unique_id=980236789]
+transform = Transform3D(0.88713497, -0.31442866, 0.3378258, -0.11478341, -0.8593234, -0.4983855, 0.44700843, 0.40335843, -0.798427, -0.1704917, 0.15027136, -0.13576962)
+bone_name = "foot.R"
+bone_idx = 72
+
+[node name="RightFootPoint" type="Marker3D" parent="player_animatinos/metarig/Skeleton3D/RightFootAttachment" unique_id=283088191]
+
+[node name="LeftKneeAttachment" type="BoneAttachment3D" parent="player_animatinos/metarig/Skeleton3D" index="10" unique_id=855351804]
+transform = Transform3D(0.94872624, 0.1985921, 0.2459266, 0.135649, -0.95850885, 0.2507187, 0.28551364, -0.20450419, -0.9363014, 0.07101451, 0.5411011, 0.36327988)
+bone_name = "shin.L"
+bone_idx = 66
+
+[node name="LeftKneePoint" type="Marker3D" parent="player_animatinos/metarig/Skeleton3D/LeftKneeAttachment" unique_id=1370244711]
+
+[node name="Shin_LZone" type="Area3D" parent="player_animatinos/metarig/Skeleton3D/LeftKneeAttachment" unique_id=565521876 node_paths=PackedStringArray("fighter")]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("2_3j5lm")
+kind = 3
+fighter = NodePath("../../../../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player_animatinos/metarig/Skeleton3D/LeftKneeAttachment/Shin_LZone" unique_id=1269612988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.205, 0)
+shape = SubResource("CapsuleShape3D_shin")
+
+[node name="RightKneeAttachment" type="BoneAttachment3D" parent="player_animatinos/metarig/Skeleton3D" index="11" unique_id=1520311643]
+transform = Transform3D(0.9414714, 0.13076869, 0.31069458, -0.05150633, -0.85506094, 0.5159632, 0.33313465, -0.5017674, -0.79828, -0.22573169, 0.51147074, 0.07618962)
+bone_name = "shin.R"
+bone_idx = 71
+
+[node name="RightKneePoint" type="Marker3D" parent="player_animatinos/metarig/Skeleton3D/RightKneeAttachment" unique_id=359713997]
+
+[node name="Shin_RZone" type="Area3D" parent="player_animatinos/metarig/Skeleton3D/RightKneeAttachment" unique_id=1070896824 node_paths=PackedStringArray("fighter")]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("2_3j5lm")
+kind = 3
+fighter = NodePath("../../../../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player_animatinos/metarig/Skeleton3D/RightKneeAttachment/Shin_RZone" unique_id=866493563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.205, 0)
+shape = SubResource("CapsuleShape3D_shin")
+
+[node name="AnimationPlayer" parent="player_animatinos" index="1" unique_id=1908907823]
+libraries/boxing = ExtResource("9_boxing_library")
+libraries/karate = ExtResource("karate_library")
+libraries/kickboxing = ExtResource("kickboxing_library")
+libraries/kung_fu = ExtResource("kung_fu_library")
+libraries/main = ExtResource("3_main_library")
+libraries/muay_thai = ExtResource("10_muay_thai_library")
+libraries/taekwondo = ExtResource("11_taekwondo_library")
+
+[editable path="player_animatinos"]

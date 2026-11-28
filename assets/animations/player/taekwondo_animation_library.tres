@@ -1,0 +1,16 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Animation" path="res://assets/animations/player/back_kick.tres" id="1_back"]
+[ext_resource type="Animation" path="res://assets/animations/player/cross_guard.tres" id="2_guard"]
+[ext_resource type="Animation" path="res://assets/animations/player/mid_kick.tres" id="3_mid"]
+[ext_resource type="Animation" path="res://assets/animations/player/taekwondo_dodge.tres" id="4_dodge"]
+[ext_resource type="Animation" path="res://assets/animations/player/tornado_kick.tres" id="5_tornado"]
+
+[resource]
+_data = {
+&"back_kick": ExtResource("1_back"),
+&"cross_guard": ExtResource("2_guard"),
+&"mid_kick": ExtResource("3_mid"),
+&"taekwondo_dodge": ExtResource("4_dodge"),
+&"tornado_kick": ExtResource("5_tornado")
+}

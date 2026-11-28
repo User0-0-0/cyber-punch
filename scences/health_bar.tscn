@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_track"]
+bg_color = Color(0.075, 0.004, 0.016, 0.92)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.045, 0.16, 1)
+shadow_color = Color(1, 0.01, 0.1, 0.41)
+shadow_size = 7
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fill_background"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(1, 0.015, 0.11, 1)
+border_width_top = 1
+border_color = Color(1, 0.4, 0.43, 1)
+
+[sub_resource type="Theme" id="Theme_player_health"]
+Label/colors/font_color = Color(1, 0.32, 0.38, 1)
+Label/colors/font_outline_color = Color(0.075, 0.004, 0.016, 1)
+Panel/styles/panel = SubResource("StyleBoxFlat_track")
+ProgressBar/styles/background = SubResource("StyleBoxEmpty_fill_background")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_fill")
+
+[node name="Health" type="Control"]
+offset_right = 284.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme = SubResource("Theme_player_health")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 22.0
+mouse_filter = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 17
+text = "HP"
+
+[node name="Track" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Fill" type="ProgressBar" parent="Track"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = -7.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+step = 0.0
+value = 100.0
+show_percentage = false

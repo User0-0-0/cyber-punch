@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dyjce8ykdg6ya"]
+
+[ext_resource type="Shader" uid="uid://mx5h6riflrhb" path="res://assets/shaders/arena/M_RedHologram.gdshader" id="1_4bovi"]
+
+[resource]
+resource_name = "M_LaserHologram"
+render_priority = 0
+shader = ExtResource("1_4bovi")
+shader_parameter/neon_color = Color(1, 0.015, 0.035, 1)
+shader_parameter/hot_color = Color(1, 0.22, 0.18, 1)
+shader_parameter/emission_strength = 3.0
+shader_parameter/opacity = 0.45
+shader_parameter/edge_width = 0.018
+shader_parameter/rim_strength = 0.4
+shader_parameter/scan_line_count = 80.0
+shader_parameter/scan_speed = 0.2
+shader_parameter/scan_strength = 0.55
+shader_parameter/glitch_frequency = 8.0
+shader_parameter/glitch_probability = 0.0
+shader_parameter/glitch_strength = 0.0
+shader_parameter/glitch_slices = 24.0

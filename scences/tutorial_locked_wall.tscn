@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/tutorial/tutorial_locked_wall.gdshader" id="1_wall"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_locked"]
+shader = ExtResource("1_wall")
+
+[sub_resource type="QuadMesh" id="QuadMesh_wall"]
+size = Vector2(4, 45)
+
+[sub_resource type="BoxShape3D" id="BoxShape_wall"]
+size = Vector3(4, 45, 0.08)
+
+[node name="LockedWall" type="StaticBody3D"]
+
+[node name="Surface" type="MeshInstance3D" parent="."]
+position = Vector3(0, 22.5, 0)
+material_override = SubResource("ShaderMaterial_locked")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 22.5, 0)
+shape = SubResource("BoxShape_wall")
+
+[node name="LockedFront" type="Label3D" parent="."]
+position = Vector3(0, 1.56, 0.025)
+visibility_range_end = 8.0
+pixel_size = 0.0055
+double_sided = false
+modulate = Color(1, 0.38, 0.35, 1)
+outline_modulate = Color(0.13, 0.009, 0.02, 1)
+text = "Locked"
+font_size = 64
+outline_size = 12
+render_priority = 2
+outline_render_priority = 1
+
+[node name="LockedBack" type="Label3D" parent="."]
+position = Vector3(0, 1.56, -0.025)
+rotation = Vector3(0, 3.1415927, 0)
+visibility_range_end = 8.0
+pixel_size = 0.0055
+double_sided = false
+modulate = Color(1, 0.38, 0.35, 1)
+outline_modulate = Color(0.13, 0.009, 0.02, 1)
+text = "Locked"
+font_size = 64
+outline_size = 12
+render_priority = 2
+outline_render_priority = 1

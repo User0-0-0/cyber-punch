@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://5x7xdqy3egqp"]
+
+[ext_resource type="Script" uid="uid://dhheixkj4hylx" path="res://scripts/level_menu.gd" id="1_f8g4b"]
+[ext_resource type="Script" uid="uid://nnrpu5qqrh7b" path="res://scripts/cli.gd" id="2_cli"]
+[ext_resource type="Shader" uid="uid://dl8s4nlliu822" path="res://assets/shaders/ui/hologram_text.gdshader" id="3_hologram"]
+[ext_resource type="FontFile" uid="uid://b5oq5pthgyoxq" path="res://assets/fonts/PixelifySans.ttf" id="4_title_font"]
+[ext_resource type="PackedScene" path="res://scences/level_style_button.tscn" id="5_style_button"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_terminal"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.24, 1, 0.46, 1)
+shadow_color = Color(0.06, 0.9, 0.28, 0.55)
+shadow_size = 8
+
+[sub_resource type="SystemFont" id="SystemFont_terminal"]
+font_names = PackedStringArray("Cascadia Mono", "Consolas", "DejaVu Sans Mono", "Liberation Mono", "Courier New")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_next_level"]
+shader = ExtResource("3_hologram")
+shader_parameter/hologram_color = Color(0.24, 1, 0.46, 1)
+shader_parameter/echo_color = Color(0.08, 0.8, 0.31, 1)
+shader_parameter/scanline_strength = 0.19
+shader_parameter/glitch_pixels = 2.5
+
+[node name="level_menu" type="Control" unique_id=419154367]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f8g4b")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1404101023]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Frame" type="Panel" parent="." unique_id=1265485131]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = -18.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_terminal")
+
+[node name="CLI" type="RichTextLabel" parent="." unique_id=2065401130]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = 34.0
+offset_right = -36.0
+offset_bottom = -34.0
+theme_override_colors/default_color = Color(0.27, 1, 0.48, 1)
+theme_override_colors/font_shadow_color = Color(0.09, 1, 0.36, 0.48)
+theme_override_constants/line_separation = 1
+theme_override_constants/shadow_outline_size = 2
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_fonts/normal_font = SubResource("SystemFont_terminal")
+theme_override_font_sizes/normal_font_size = 20
+scroll_following = true
+script = ExtResource("2_cli")
+
+[node name="NextLevel" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 56.0
+offset_top = 52.0
+offset_right = -56.0
+offset_bottom = -120.0
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="NextLevel"]
+material = SubResource("ShaderMaterial_next_level")
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("4_title_font")
+theme_override_font_sizes/font_size = 80
+text = "Next Level"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="ChooseStyle" type="Label" parent="NextLevel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.65, 0.68, 0.74, 1)
+theme_override_font_sizes/font_size = 28
+text = "Choose the style:"
+clip_text = true
+
+[node name="StyleChoices" type="HBoxContainer" parent="NextLevel"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="styleButton1" parent="NextLevel/StyleChoices" instance=ExtResource("5_style_button")]
+layout_mode = 2
+
+[node name="styleButton2" parent="NextLevel/StyleChoices" instance=ExtResource("5_style_button")]
+layout_mode = 2
+
+[node name="styleButton3" parent="NextLevel/StyleChoices" instance=ExtResource("5_style_button")]
+layout_mode = 2
+
+[node name="Finish" type="Button" parent="NextLevel"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.24, 1, 0.46, 1)
+theme_override_fonts/font = ExtResource("4_title_font")
+theme_override_font_sizes/font_size = 28
+text = "Main Menu"

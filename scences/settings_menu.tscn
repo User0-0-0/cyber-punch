@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://t721cvvfke7e"]
+
+[ext_resource type="Script" uid="uid://cio806dh3woyj" path="res://scripts/settings_menu.gd" id="1_settings"]
+[ext_resource type="Shader" uid="uid://e6pluj37aevr" path="res://assets/shaders/ui/settings_barrier.gdshader" id="2_barrier"]
+[ext_resource type="Material" uid="uid://bx6k6rv7huxnq" path="res://assets/materials/ui/hologram_text_material.tres" id="3_title"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_barrier"]
+resource_local_to_scene = true
+shader = ExtResource("2_barrier")
+shader_parameter/accent_color = Color(1, 0.09, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+resource_local_to_scene = true
+draw_center = false
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(1, 0.217, 0.312, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_volume_track"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.45, 0.44, 0.53, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_volume_fill"]
+resource_local_to_scene = true
+bg_color = Color(1, 0.217, 0.312, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="SettingsMenu" type="Control" unique_id=382431937]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings")
+
+[node name="Left" type="ColorRect" parent="." unique_id=1972762341]
+material = SubResource("ShaderMaterial_barrier")
+layout_mode = 0
+anchor_right = 0.2
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Frame" type="Panel" parent="Left" unique_id=1672740911]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="Center" type="ColorRect" parent="." unique_id=1226886997]
+layout_mode = 0
+anchor_left = 0.2
+anchor_right = 0.8
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.125, 0.038, 0.068, 1)
+
+[node name="Title" type="Label" parent="Center" unique_id=673878853]
+material = ExtResource("3_title")
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 24.0
+offset_bottom = 164.0
+theme_override_font_sizes/font_size = 100
+text = "SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Settings" type="GridContainer" parent="Center" unique_id=306865591]
+layout_mode = 0
+anchor_left = 0.12
+anchor_top = 0.35
+anchor_right = 0.88
+anchor_bottom = 0.9
+mouse_filter = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 16
+columns = 2
+
+[node name="SFXLabel" type="Label" parent="Center/Settings" unique_id=347606936]
+material = ExtResource("3_title")
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "SFX"
+
+[node name="SFXVolume" type="HSlider" parent="Center/Settings" unique_id=271750767]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+accessibility_name = "SFX volume"
+theme_override_styles/slider = SubResource("StyleBoxFlat_volume_track")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_volume_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_volume_fill")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MusicLabel" type="Label" parent="Center/Settings" unique_id=889127424]
+material = ExtResource("3_title")
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Music"
+
+[node name="MusicVolume" type="HSlider" parent="Center/Settings" unique_id=663200619]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+accessibility_name = "Music volume"
+theme_override_styles/slider = SubResource("StyleBoxFlat_volume_track")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_volume_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_volume_fill")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="LanguageSpacer" type="Control" parent="Center/Settings" unique_id=849934239]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="LanguageSpacerRight" type="Control" parent="Center/Settings" unique_id=1703612331]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LanguageLabel" type="Label" parent="Center/Settings" unique_id=1694494178]
+material = ExtResource("3_title")
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Language"
+
+[node name="Language" type="OptionButton" parent="Center/Settings" unique_id=143149625]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+accessibility_name = "Language"
+theme_override_font_sizes/font_size = 20
+selected = 0
+item_count = 2
+popup/item_0/text = "English"
+popup/item_0/id = 0
+popup/item_1/text = "Go fuck"
+popup/item_1/id = 1
+
+[node name="Right" type="ColorRect" parent="." unique_id=574329979]
+material = SubResource("ShaderMaterial_barrier")
+layout_mode = 0
+anchor_left = 0.8
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Frame" type="Panel" parent="Right" unique_id=275942240]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")

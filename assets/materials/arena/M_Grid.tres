@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://btgotdaew16ih"]
+
+[ext_resource type="Shader" uid="uid://dp41tjaqs6cot" path="res://assets/shaders/arena/M_GridDepth.gdshader" id="1_oy8fh"]
+
+[resource]
+resource_name = "M_Grid"
+render_priority = 0
+shader = ExtResource("1_oy8fh")
+shader_parameter/cell_size = 1.0
+shader_parameter/line_width = 0.025
+shader_parameter/base_color = Color(0.012, 0.02, 0.035, 1)
+shader_parameter/line_color = Color(0, 0.65, 1, 1)
+shader_parameter/line_energy = 0.8
+shader_parameter/point_color = Color(0.3, 0.9, 1, 1)
+shader_parameter/point_radius = 0.055
+shader_parameter/point_energy = 3.0
+shader_parameter/glow_radius = 0.18
+shader_parameter/glow_strength = 0.4
+shader_parameter/grid_offset = Vector2(0, 0)
+shader_parameter/flicker_enabled = true
+shader_parameter/flicker_speed = 0.8
+shader_parameter/flicker_strength = 0.45
+shader_parameter/depth_layers = 5
+shader_parameter/layer_spacing = 1.25
+shader_parameter/depth_strength = 0.14
+shader_parameter/depth_falloff = 0.6
+shader_parameter/arena_center = Vector2(0, 0)
+shader_parameter/arena_half_size = Vector2(20, 20)
+shader_parameter/edge_fade = 1.6
+shader_parameter/void_background = 0.015

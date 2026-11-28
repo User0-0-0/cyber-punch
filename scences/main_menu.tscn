@@ -1,0 +1,677 @@
+[gd_scene format=3 uid="uid://c14bq4vh80v0k"]
+
+[ext_resource type="Script" uid="uid://cueqw8w3jdwsh" path="res://scripts/main_menu.gd" id="1_5rel7"]
+[ext_resource type="PackedScene" uid="uid://cpeklroxv0sqa" path="res://assets/models/main_menu/main_menu_background.glb" id="1_wa8ii"]
+[ext_resource type="Script" uid="uid://xyjc2x1lgykw" path="res://scripts/color_changer.gd" id="3_color_changer"]
+[ext_resource type="Shader" uid="uid://05bqrw3qvl3c" path="res://assets/shaders/ui/main_title.gdshader" id="4_main_title"]
+[ext_resource type="FontFile" uid="uid://b5oq5pthgyoxq" path="res://assets/fonts/PixelifySans.ttf" id="5_pixelify"]
+[ext_resource type="Script" uid="uid://bs13inq6vp5ci" path="res://scripts/cyber_button.gd" id="6_7ptlt"]
+[ext_resource type="StyleBox" uid="uid://bswrvaxb2ck5a" path="res://assets/styles/ui/cyber_button_background.tres" id="7_xo31h"]
+[ext_resource type="Texture2D" uid="uid://dk6aqol3ryrbt" path="res://assets/textures/ui/cyber_button_lines.tres" id="8_tpldv"]
+[ext_resource type="StyleBox" uid="uid://cx6guva7kqs2g" path="res://assets/styles/ui/cyber_button_frame.tres" id="9_eg2ip"]
+[ext_resource type="Shader" uid="uid://dspvd4wntx14a" path="res://assets/shaders/ui/menu_corner_stripe.gdshader" id="10_corner_stripe"]
+[ext_resource type="AudioStream" uid="uid://bjcrua4te2bym" path="res://assets/audio/main_menu_music.mp3" id="music"]
+[ext_resource type="PackedScene" path="res://scences/system_status.tscn" id="11_system_status"]
+
+[sub_resource type="Environment" id="Environment_menu"]
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.65
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_corner_stripe"]
+resource_local_to_scene = true
+shader = ExtResource("10_corner_stripe")
+shader_parameter/stripe_color = Color(0.98, 0.018, 0.065, 1)
+shader_parameter/edge_color = Color(1, 0.52, 0.56, 1)
+shader_parameter/void_color = Color(0.012, 0.02, 0.035, 1)
+shader_parameter/canvas_size = Vector2(1152, 648)
+shader_parameter/stripe_width = 40.0
+shader_parameter/wipe_progress = 1.0
+shader_parameter/wipe_direction = -1.0
+shader_parameter/hologram_enabled = false
+
+[sub_resource type="Animation" id="Animation_corner_wipe_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CornerAccent:material:shader_parameter/wipe_progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_corner_wipe"]
+resource_name = "corner_wipe"
+length = 1.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CornerAccent:material:shader_parameter/wipe_progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_corner_wipe"]
+_data = {
+&"RESET": SubResource("Animation_corner_wipe_reset"),
+&"corner_wipe": SubResource("Animation_corner_wipe")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_main_title"]
+shader = ExtResource("4_main_title")
+shader_parameter/outline_color = Color(0, 0.65, 1, 1)
+shader_parameter/neon_highlight = Color(0.04, 0.94, 1, 1)
+shader_parameter/interior_color = Color(0.012, 0.02, 0.035, 1)
+shader_parameter/depth_color = Color(0.035, 0.31, 0.42, 0.8)
+shader_parameter/glitch_cyan = Color(0.15, 0.92, 1, 1)
+shader_parameter/glitch_magenta = Color(1, 0.19, 0.52, 1)
+shader_parameter/outline_width = 6.0
+shader_parameter/depth_pixels = 7.0
+shader_parameter/glitch_pixels = 9.0
+
+[sub_resource type="Animation" id="Animation_8vn4u"]
+length = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flash:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Accent:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.27, 0.96, 0.87, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Background:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.86, 0.86, 0.86, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Accent:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Title:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.82, 0.84, 0.86, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hxqpc"]
+resource_name = "hover"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.86, 0.86, 0.86, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Accent:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(4, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Title:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.82, 0.84, 0.86, 1), Color(0.44, 0.86, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_g5cxp"]
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flash:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.045, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.43), Color(1, 1, 1, 0.23), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Accent:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.88, 1, 0.98, 1), Color(0.27, 0.96, 0.87, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_he108"]
+_data = {
+&"RESET": SubResource("Animation_8vn4u"),
+&"hover": SubResource("Animation_hxqpc"),
+&"press_flash": SubResource("Animation_g5cxp")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xo31h"]
+_data = {
+&"RESET": SubResource("Animation_8vn4u"),
+&"hover": SubResource("Animation_hxqpc"),
+&"press_flash": SubResource("Animation_g5cxp")
+}
+
+[node name="Main_menu" type="Node3D" unique_id=1898682283]
+script = ExtResource("1_5rel7")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=885985103]
+process_mode = 3
+stream = ExtResource("music")
+autoplay = true
+bus = &"Music"
+
+[node name="main_menu_background" parent="." unique_id=1234506186 instance=ExtResource("1_wa8ii")]
+
+[node name="Skeleton3D" parent="main_menu_background/metarig" parent_id_path=PackedInt32Array(1234506186, 1134688303) index="0" unique_id=69191585]
+bones/0/position = Vector3(-0.528865, 1.1026726, -0.007820725)
+bones/1/position = Vector3(0.286332, 1.1422731, 0.3982174)
+bones/2/position = Vector3(0.42153955, 1.2016604, -0.21328148)
+bones/3/position = Vector3(-0.40913263, 1.3270937, -0.33202237)
+bones/4/position = Vector3(0.20378718, 0.25211132, 0.31315374)
+bones/5/position = Vector3(-0.3649832, 0.31736076, 0.20458362)
+bones/6/position = Vector3(-0.22262481, 0.15385684, -0.21798342)
+bones/7/position = Vector3(0.20323955, 0.14523095, 0.05501975)
+bones/8/position = Vector3(6.761579e-09, 1.0099, -0.05519999)
+bones/8/rotation = Quaternion(0.12372483, -0.18027326, 0.02286361, 0.9755362)
+bones/11/rotation = Quaternion(-0.06447639, -5.901704e-09, -6.5108746e-10, 0.99791926)
+bones/12/rotation = Quaternion(-0.077464156, -7.955505e-09, -9.00377e-11, 0.99699515)
+bones/13/rotation = Quaternion(0.0016271495, -7.8558084e-09, -2.5140645e-10, 0.9999987)
+bones/17/rotation = Quaternion(-0.24897143, 0.55350703, -0.62886935, 0.48596984)
+bones/18/rotation = Quaternion(0.31322417, 0.3307145, 0.16664414, 0.87449896)
+bones/20/position = Vector3(-0.007956159, 0.04540476, 0.033019338)
+bones/21/rotation = Quaternion(0.60558146, -0.060166582, -0.18859468, 0.7707679)
+bones/22/rotation = Quaternion(0.6547948, 0.024833303, -0.17349017, 0.73520625)
+bones/23/rotation = Quaternion(0.6950162, -0.028794654, -0.33611214, 0.63494253)
+bones/24/rotation = Quaternion(0.28592354, 0.56037873, 0.22095184, 0.74525416)
+bones/25/rotation = Quaternion(0.49471185, -0.19192702, -0.13202874, 0.83725303)
+bones/26/rotation = Quaternion(0.20294932, 0.0041147727, -0.20882681, 0.95665354)
+bones/28/rotation = Quaternion(0.6304187, -0.07431548, -0.18859923, 0.7493196)
+bones/29/rotation = Quaternion(0.6404079, 0.01069814, -0.22942978, 0.7328883)
+bones/30/rotation = Quaternion(0.6994605, -0.12625933, -0.29534423, 0.63842416)
+bones/32/rotation = Quaternion(0.6506045, -0.10360658, -0.24341367, 0.7118493)
+bones/33/rotation = Quaternion(0.5617028, -0.035387926, -0.36777037, 0.7402586)
+bones/34/rotation = Quaternion(0.49406716, -0.13588232, -0.59743285, 0.616853)
+bones/35/position = Vector3(-0.013418618, 0.04189176, -0.034535646)
+bones/36/rotation = Quaternion(0.5655729, -0.17442511, -0.29934338, 0.7483961)
+bones/37/rotation = Quaternion(0.5466863, -0.086942516, -0.5218025, 0.6490742)
+bones/38/rotation = Quaternion(0.386715, -0.11751641, -0.55684686, 0.7256467)
+bones/40/rotation = Quaternion(-0.06836769, -0.6962922, 0.60661584, 0.3775186)
+bones/41/rotation = Quaternion(0.2382008, 0.03772656, -0.016606474, 0.97034085)
+bones/43/position = Vector3(0.0031345147, 0.04384844, 0.0432561)
+bones/44/rotation = Quaternion(0.6573234, 0.062479485, 0.16940787, 0.73165786)
+bones/45/rotation = Quaternion(0.6682578, 0.1373595, 0.2301187, 0.69398075)
+bones/46/rotation = Quaternion(0.5439607, 0.013990069, 0.3548156, 0.7602744)
+bones/47/rotation = Quaternion(0.18802208, -0.72773874, -0.24579605, 0.61206883)
+bones/48/rotation = Quaternion(0.29299495, -0.027410088, 0.06164898, 0.9537306)
+bones/49/rotation = Quaternion(0.35635695, -0.051471617, -0.0016009028, 0.9329298)
+bones/50/position = Vector3(0.005356102, 0.045513567, 0.023690222)
+bones/51/rotation = Quaternion(0.67745084, 0.11184596, 0.1954485, 0.70025045)
+bones/52/rotation = Quaternion(0.6055981, 0.054319315, 0.36934015, 0.70277184)
+bones/53/rotation = Quaternion(0.6424673, 0.06214747, 0.45390022, 0.61428666)
+bones/55/rotation = Quaternion(0.65312976, 0.07840737, 0.15776382, 0.7364676)
+bones/56/rotation = Quaternion(0.56979394, 0.15209714, 0.34309125, 0.73108816)
+bones/57/rotation = Quaternion(0.53158504, 0.06543594, 0.5328124, 0.65516907)
+bones/58/position = Vector3(0.02192364, 0.046480708, -0.018925425)
+bones/59/rotation = Quaternion(0.5430662, 0.11525526, 0.19328338, 0.80897266)
+bones/60/rotation = Quaternion(0.57502055, -0.038279027, 0.36378205, 0.73181194)
+bones/61/rotation = Quaternion(0.6239309, -0.005451138, 0.2795055, 0.7297653)
+bones/62/rotation = Quaternion(0.2017378, -2.1598332e-09, -5.739731e-11, 0.97943956)
+bones/63/rotation = Quaternion(-0.0948575, 1.9585682e-09, -5.0943734e-09, 0.99549085)
+bones/64/rotation = Quaternion(-0.09371196, 1.1972623e-10, 1.2719855e-09, 0.9955994)
+bones/65/rotation = Quaternion(0.9631329, 0.047546163, -0.21284042, 0.15752235)
+bones/66/rotation = Quaternion(0.09746867, 0.00313262, 0.0024332288, 0.99523073)
+bones/67/rotation = Quaternion(-0.4107124, -0.028224101, -0.0258472, 0.9109614)
+bones/69/rotation = Quaternion(-0.039489273, 0.91418695, -0.40272674, 0.022670718)
+bones/70/rotation = Quaternion(0.994937, -0.08078395, 0.027576458, 0.05304741)
+bones/71/rotation = Quaternion(0.0023039684, -0.003529364, -0.000294983, 0.9999911)
+bones/72/rotation = Quaternion(-0.41189367, 0.033021424, 0.04003841, 0.90975285)
+bones/73/rotation = Quaternion(-0.60559183, 0.68738765, -0.26504606, -0.30084434)
+bones/74/rotation = Quaternion(0.06051906, 0.914101, -0.40021756, -0.024139782)
+
+[node name="Skeleton3D" parent="main_menu_background/metarig_001" parent_id_path=PackedInt32Array(1234506186, 1504444349) index="0" unique_id=992239230]
+bones/18/rotation = Quaternion(0.3333035, 0.3275484, 0.17732693, 0.866127)
+bones/28/rotation = Quaternion(0.23048393, -0.08620771, -0.07565015, 0.9662932)
+bones/32/rotation = Quaternion(0.25952405, -0.13489333, -0.12854488, 0.9475903)
+bones/38/rotation = Quaternion(0.105198845, -0.03362165, -0.004897079, 0.9938707)
+bones/40/rotation = Quaternion(-0.23618363, -0.62255865, 0.54171354, 0.5130152)
+bones/41/rotation = Quaternion(0.36362493, 0.036177468, -0.025350558, 0.93049747)
+bones/45/rotation = Quaternion(0.15007268, 0.03788259, 0.065235876, 0.9857928)
+bones/46/rotation = Quaternion(0.060318314, 0.07876728, 0.0057278583, 0.9950501)
+bones/49/rotation = Quaternion(-0.019790765, -0.05554664, 0.075093456, 0.99543154)
+bones/52/rotation = Quaternion(0.20116776, 0.06848953, 0.081743106, 0.9737345)
+bones/57/rotation = Quaternion(0.11363938, 0.06986611, 0.015142645, 0.9909468)
+
+[node name="Skeleton3D" parent="main_menu_background/metarig_002" parent_id_path=PackedInt32Array(1234506186, 443023738) index="0" unique_id=227736272]
+bones/18/rotation = Quaternion(0.33330354, 0.3275484, 0.17732693, 0.866127)
+bones/28/rotation = Quaternion(0.23048393, -0.08620771, -0.075650126, 0.9662932)
+bones/38/rotation = Quaternion(0.105198845, -0.033621658, -0.004897078, 0.9938707)
+bones/40/rotation = Quaternion(-0.23618369, -0.6225587, 0.54171354, 0.51301515)
+bones/45/rotation = Quaternion(0.15007265, 0.0378826, 0.06523588, 0.9857928)
+bones/46/rotation = Quaternion(0.06031831, 0.07876729, 0.0057278713, 0.9950501)
+bones/49/rotation = Quaternion(-0.019790772, -0.05554665, 0.075093456, 0.99543154)
+bones/52/rotation = Quaternion(0.20116773, 0.06848953, 0.08174308, 0.9737345)
+bones/57/rotation = Quaternion(0.11363936, 0.06986611, 0.015142648, 0.9909468)
+
+[node name="MetarigColor" type="Node" parent="." unique_id=71003141 node_paths=PackedStringArray("target_mesh")]
+script = ExtResource("3_color_changer")
+tint = Color(0.1254902, 0.1254902, 0.14117648, 1)
+target_mesh = NodePath("../main_menu_background/metarig/Skeleton3D/SKM_Manny_Simple")
+
+[node name="Metarig002Color" type="Node" parent="." unique_id=1436056078 node_paths=PackedStringArray("target_mesh")]
+script = ExtResource("3_color_changer")
+tint = Color(0.1254902, 0.1254902, 0.14117648, 1)
+target_mesh = NodePath("../main_menu_background/metarig_002/Skeleton3D/SKM_Manny_Simple_002")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=828975211]
+environment = SubResource("Environment_menu")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=142406765]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.1065836, 1.2070737, -0.01947558)
+current = true
+fov = 40.0
+near = 0.485
+
+[node name="Transition" type="CanvasLayer" parent="Camera3D" unique_id=199518381]
+
+[node name="CornerAccent" type="ColorRect" parent="Camera3D/Transition" unique_id=416380595]
+material = SubResource("ShaderMaterial_corner_stripe")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CornerWipeAnimation" type="AnimationPlayer" parent="Camera3D/Transition" unique_id=687414861]
+libraries/ = SubResource("AnimationLibrary_corner_wipe")
+
+[node name="UI" type="CanvasLayer" parent="Camera3D" unique_id=835029461]
+layer = 2
+
+[node name="MenuUI" type="Control" parent="Camera3D/UI" unique_id=398192597]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TitleDisplay" type="SubViewportContainer" parent="Camera3D/UI/MenuUI" unique_id=999995411]
+material = SubResource("ShaderMaterial_main_title")
+layout_mode = 0
+offset_left = 76.0
+offset_top = 36.0
+offset_right = 732.0
+offset_bottom = 222.0
+mouse_filter = 2
+
+[node name="TitleMask" type="SubViewport" parent="Camera3D/UI/MenuUI/TitleDisplay" unique_id=1623771718]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(656, 186)
+render_target_update_mode = 4
+
+[node name="Main_title" type="Label" parent="Camera3D/UI/MenuUI/TitleDisplay/TitleMask" unique_id=1862774462]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 632.0
+offset_bottom = 162.0
+theme_override_fonts/font = ExtResource("5_pixelify")
+theme_override_font_sizes/font_size = 100
+text = "Cyber punch"
+
+[node name="Settings_button" type="Button" parent="Camera3D/UI/MenuUI" unique_id=789837262]
+custom_minimum_size = Vector2(260, 80)
+layout_mode = 0
+offset_left = 102.0
+offset_top = 432.0
+offset_right = 362.0
+offset_bottom = 512.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("6_7ptlt")
+target_scene_path = "res://scences/settings_menu.tscn"
+full_transition = false
+
+[node name="Background" type="Panel" parent="Camera3D/UI/MenuUI/Settings_button" unique_id=462348800]
+modulate = Color(0.86, 0.86, 0.86, 1)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("7_xo31h")
+
+[node name="Decoration" type="TextureRect" parent="Camera3D/UI/MenuUI/Settings_button" unique_id=862242719]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -111.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+mouse_filter = 2
+texture = ExtResource("8_tpldv")
+expand_mode = 1
+
+[node name="Frame" type="Panel" parent="Camera3D/UI/MenuUI/Settings_button" unique_id=1498010446]
+self_modulate = Color(1, 1, 1, 0.48)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("9_eg2ip")
+
+[node name="Accent" type="ColorRect" parent="Camera3D/UI/MenuUI/Settings_button" unique_id=474906791]
+layout_mode = 0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 5.0
+offset_bottom = -1.0
+offset_transform_enabled = true
+mouse_filter = 2
+color = Color(0.27, 0.96, 0.87, 1)
+
+[node name="Title" type="Label" parent="Camera3D/UI/MenuUI/Settings_button" unique_id=1379423102]
+modulate = Color(0.82, 0.84, 0.86, 1)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_right = -17.0
+theme_override_colors/font_color = Color(0.9, 0.98, 0.98, 1)
+theme_override_font_sizes/font_size = 23
+text = "Settings"
+vertical_alignment = 1
+
+[node name="Flash" type="ColorRect" parent="Camera3D/UI/MenuUI/Settings_button" unique_id=334860687]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.39, 1, 0.92, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D/UI/MenuUI/Settings_button" unique_id=107562418]
+libraries/ = SubResource("AnimationLibrary_he108")
+
+[node name="Save_button" type="Button" parent="Camera3D/UI/MenuUI" unique_id=970287914]
+custom_minimum_size = Vector2(260, 80)
+layout_mode = 0
+offset_left = 100.0
+offset_top = 528.0
+offset_right = 360.0
+offset_bottom = 608.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("6_7ptlt")
+target_scene_path = "uid://blomo8xg2s6jn"
+full_transition = false
+
+[node name="Background" type="Panel" parent="Camera3D/UI/MenuUI/Save_button" unique_id=1860415266]
+modulate = Color(0.86, 0.86, 0.86, 1)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("7_xo31h")
+
+[node name="Decoration" type="TextureRect" parent="Camera3D/UI/MenuUI/Save_button" unique_id=1184024379]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -111.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+mouse_filter = 2
+texture = ExtResource("8_tpldv")
+expand_mode = 1
+
+[node name="Frame" type="Panel" parent="Camera3D/UI/MenuUI/Save_button" unique_id=641261517]
+self_modulate = Color(1, 1, 1, 0.48)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("9_eg2ip")
+
+[node name="Accent" type="ColorRect" parent="Camera3D/UI/MenuUI/Save_button" unique_id=1031858180]
+layout_mode = 0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 5.0
+offset_bottom = -1.0
+offset_transform_enabled = true
+mouse_filter = 2
+color = Color(0.27, 0.96, 0.87, 1)
+
+[node name="Title" type="Label" parent="Camera3D/UI/MenuUI/Save_button" unique_id=777107444]
+modulate = Color(0.82, 0.84, 0.86, 1)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_right = -17.0
+theme_override_colors/font_color = Color(0.9, 0.98, 0.98, 1)
+theme_override_font_sizes/font_size = 23
+text = "Save"
+vertical_alignment = 1
+
+[node name="Flash" type="ColorRect" parent="Camera3D/UI/MenuUI/Save_button" unique_id=1398257236]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.39, 1, 0.92, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D/UI/MenuUI/Save_button" unique_id=689097756]
+libraries/ = SubResource("AnimationLibrary_xo31h")
+
+[node name="Game_button" type="Button" parent="Camera3D/UI/MenuUI" unique_id=1561889759]
+custom_minimum_size = Vector2(260, 80)
+layout_mode = 0
+offset_left = 102.0
+offset_top = 341.0
+offset_right = 362.0
+offset_bottom = 421.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("6_7ptlt")
+target_scene_path = "uid://bau6d5m2vpuqk"
+is_confirm_needed = true
+confirmation_question = "Do you want to start new game?"
+
+[node name="Background" type="Panel" parent="Camera3D/UI/MenuUI/Game_button" unique_id=493657327]
+modulate = Color(0.86, 0.86, 0.86, 1)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("7_xo31h")
+
+[node name="Decoration" type="TextureRect" parent="Camera3D/UI/MenuUI/Game_button" unique_id=1817717449]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -111.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+mouse_filter = 2
+texture = ExtResource("8_tpldv")
+expand_mode = 1
+
+[node name="Frame" type="Panel" parent="Camera3D/UI/MenuUI/Game_button" unique_id=1777260721]
+self_modulate = Color(1, 1, 1, 0.48)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("9_eg2ip")
+
+[node name="Accent" type="ColorRect" parent="Camera3D/UI/MenuUI/Game_button" unique_id=133354392]
+layout_mode = 0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 5.0
+offset_bottom = -1.0
+offset_transform_enabled = true
+mouse_filter = 2
+color = Color(0.27, 0.96, 0.87, 1)
+
+[node name="Title" type="Label" parent="Camera3D/UI/MenuUI/Game_button" unique_id=1483186237]
+modulate = Color(0.82, 0.84, 0.86, 1)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_right = -17.0
+theme_override_colors/font_color = Color(0.9, 0.98, 0.98, 1)
+theme_override_font_sizes/font_size = 23
+text = "New Game"
+vertical_alignment = 1
+
+[node name="Flash" type="ColorRect" parent="Camera3D/UI/MenuUI/Game_button" unique_id=1805470906]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.39, 1, 0.92, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D/UI/MenuUI/Game_button" unique_id=1784976103]
+libraries/ = SubResource("AnimationLibrary_he108")
+
+[node name="MenuLight" type="DirectionalLight3D" parent="Camera3D" unique_id=556314416]
+transform = Transform3D(0.9553365, -0.10133323, 0.27760363, 0, 0.9393727, 0.3428978, -0.29552022, -0.32758278, 0.89741707, 0, 0, 0)
+light_energy = 1.8
+
+[node name="MenuSequenceTimer" type="Timer" parent="." unique_id=702306592]
+wait_time = 15.0
+
+[node name="IDDQDTimer" type="Timer" parent="."]
+process_mode = 3
+wait_time = 1.0
+one_shot = true
+ignore_time_scale = true
+
+[node name="TestModeStatus" parent="Camera3D/UI/MenuUI" instance=ExtResource("11_system_status")]
+visible = false
+layout_mode = 1
+anchor_left = 1.0
+anchor_bottom = 0.0
+offset_left = -252.0
+offset_bottom = 105.0
+grow_horizontal = 0
+align_right = true
+message = "Game test mode"
+
+[node name="TestModeStatusTimer" type="Timer" parent="."]
+process_mode = 3
+wait_time = 2.0
+one_shot = true
+ignore_time_scale = true
+
+[editable path="main_menu_background"]

@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/system_status.gd" id="1_status"]
+[ext_resource type="Shader" path="res://assets/shaders/ui/hologram_text.gdshader" id="2_hologram"]
+[ext_resource type="Shader" path="res://assets/shaders/ui/confirm_button_scanlines.gdshader" id="3_scanlines"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
+resource_local_to_scene = true
+bg_color = Color(0.028, 0.12, 0.061, 0.84)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.23, 1, 0.51, 0.77)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_body"]
+resource_local_to_scene = true
+bg_color = Color(0.014, 0.06, 0.031, 0.84)
+border_width_left = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.23, 1, 0.51, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hologram"]
+resource_local_to_scene = true
+shader = ExtResource("2_hologram")
+shader_parameter/hologram_color = Color(0.461, 1, 0.657, 1)
+shader_parameter/echo_color = Color(0.23, 1, 0.51, 1)
+shader_parameter/scanline_strength = 0.19
+shader_parameter/glitch_pixels = 2.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_scanlines"]
+shader = ExtResource("3_scanlines")
+
+[node name="SystemStatus" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_status")
+
+[node name="Header" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 52.0
+offset_bottom = 14.5
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_header")
+
+[node name="Title" type="Label" parent="Header"]
+material = SubResource("ShaderMaterial_hologram")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+text = "System"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Body" type="Panel" parent="."]
+clip_contents = true
+layout_mode = 0
+offset_top = 14.5
+offset_right = 70.0
+offset_bottom = 50.5
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_body")
+
+[node name="Scanlines" type="ColorRect" parent="Body"]
+material = SubResource("ShaderMaterial_scanlines")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = -1.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.23, 1, 0.51, 0.22)
+
+[node name="Message" type="Label" parent="Body"]
+material = SubResource("ShaderMaterial_hologram")
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 58.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 16
+text = "Online"
+autowrap_mode = 3
+text_overrun_behavior = 3
+
+[node name="AccentLine" type="ColorRect" parent="Body"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -4.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.23, 1, 0.51, 1)

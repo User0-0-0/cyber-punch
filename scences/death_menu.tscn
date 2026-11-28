@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scences/game_menu.tscn" id="1_game_menu"]
+
+[node name="DeathMenu" instance=ExtResource("1_game_menu")]
+
+[node name="BackgroundDimmer" parent="." index="0"]
+color = Color(0.31, 0.012, 0.032, 0.92)
+
+[node name="Label" parent="." index="1"]
+visible = false
+
+[node name="PlayerStyle" parent="." index="2"]
+visible = false
+
+[node name="MenuButtons" parent="." index="3"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -170.0
+offset_top = -89.0
+offset_right = 170.0
+offset_bottom = 89.0
+grow_horizontal = 2
+
+[node name="Settings_button" parent="MenuButtons" index="0"]
+visible = false
+
+[node name="Save_button" parent="MenuButtons" index="1"]
+target_scene_path = "res://scences/save_menu.tscn"
+
+[node name="Title" parent="MenuButtons/Save_button" index="4"]
+text = "Load"
+
+[node name="QuitSpacer" parent="MenuButtons" index="2"]
+visible = false
+
+[node name="Quit_button" parent="MenuButtons" index="3"]
+target_scene_path = "res://scences/main_menu.tscn"
+is_confirm_needed = false
+
+[node name="Title" parent="MenuButtons/Quit_button" index="4"]
+text = "Quit to the main menu"

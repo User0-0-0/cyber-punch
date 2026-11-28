@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/arena/M_DarkMetal.gdshader" id="1"]
+
+[resource]
+resource_name = "M_DarkMetal"
+shader = ExtResource("1")

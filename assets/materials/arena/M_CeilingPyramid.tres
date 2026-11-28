@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://y5iuphiyueh3"]
+
+[ext_resource type="Shader" uid="uid://35jk4kwet4i5" path="res://assets/shaders/arena/M_CeilingPyramid.gdshader" id="1"]
+
+[resource]
+resource_name = "M_CeilingPyramid"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/pyramid_center = Vector2(0, 0)
+shader_parameter/pyramid_half_size = Vector2(20, 20)
+shader_parameter/step_count = 8
+shader_parameter/pyramid_depth = 22.4
+shader_parameter/surface_inset = 0.12
+shader_parameter/base_color = Color(0.012, 0.02, 0.035, 1)
+shader_parameter/terrace_color = Color(0.045, 0.09, 0.14, 1)
+shader_parameter/edge_color = Color(0, 0.65, 1, 1)
+shader_parameter/edge_width = 0.035
+shader_parameter/edge_energy = 0.65
+shader_parameter/shadow_strength = 0.65
+shader_parameter/light_direction = Vector3(-0.45, -0.6, -0.9)

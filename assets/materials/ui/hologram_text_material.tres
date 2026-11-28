@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bx6k6rv7huxnq"]
+
+[ext_resource type="Shader" uid="uid://dl8s4nlliu822" path="res://assets/shaders/ui/hologram_text.gdshader" id="1_2j1e0"]
+
+[resource]
+shader = ExtResource("1_2j1e0")
+shader_parameter/hologram_color = Color(0.48, 0.98, 1, 1)
+shader_parameter/echo_color = Color(1, 0.24, 0.72, 1)
+shader_parameter/scanline_strength = 0.19
+shader_parameter/glitch_pixels = 6.0

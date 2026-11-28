@@ -1,0 +1,464 @@
+[gd_scene format=3 uid="uid://ckvvnqrwwgyam"]
+
+[ext_resource type="Script" uid="uid://bi2pasgnru85f" path="res://scripts/boss_arena.gd" id="1_2lx6c"]
+[ext_resource type="Material" uid="uid://btgotdaew16ih" path="res://assets/materials/arena/M_Grid.tres" id="2_43328"]
+[ext_resource type="Material" uid="uid://bfjsduf0wcra" path="res://assets/materials/arena/M_WallCircuit.tres" id="3_7m7ac"]
+[ext_resource type="Material" uid="uid://y5iuphiyueh3" path="res://assets/materials/arena/M_CeilingPyramid.tres" id="4_ht6dh"]
+[ext_resource type="PackedScene" uid="uid://cag8veuy2l11d" path="res://assets/models/arena/battle_ring.glb" id="5_tsht6"]
+[ext_resource type="Script" uid="uid://cnfmgsaypd85g" path="res://scripts/battle_ring.gd" id="6_aay7q"]
+[ext_resource type="Script" uid="uid://bo5cwx63ranp2" path="res://scripts/ring_barrier.gd" id="7_7f7ab"]
+[ext_resource type="Script" uid="uid://c5vtyy58j232u" path="res://scripts/laser.gd" id="8_uhoes"]
+[ext_resource type="Material" uid="uid://dyjce8ykdg6ya" path="res://assets/materials/arena/M_LaserHologram.tres" id="9_vvjy2"]
+[ext_resource type="Script" uid="uid://dpr8hk54fxyl3" path="res://scripts/barrier.gd" id="10_dsdcm"]
+[ext_resource type="Material" path="res://assets/materials/arena/M_DarkMetal.tres" id="11_qqgpy"]
+[ext_resource type="Material" path="res://assets/materials/arena/M_RedHologram.tres" id="12_18a3d"]
+[ext_resource type="Script" uid="uid://cujfqgi4v6blh" path="res://scripts/Combat_Coordinator.gd" id="13_s2822"]
+[ext_resource type="AudioStream" uid="uid://4ujpym5mylho" path="res://assets/audio/boss_them.mp3" id="14_music"]
+[ext_resource type="Script" uid="uid://w4rohuvglh2k" path="res://scripts/boss_health_bar.gd" id="15_boss_health"]
+[ext_resource type="Shader" uid="uid://dl8s4nlliu822" path="res://assets/shaders/ui/hologram_text.gdshader" id="16_hologram"]
+[ext_resource type="PackedScene" path="res://scences/system_status.tscn" id="17_combat_guide"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_lgkc1"]
+size = Vector3(41, 0.5, 41)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_acm7o"]
+size = Vector3(41, 0.5, 41)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor_hazard"]
+size = Vector3(41, 0.4, 41)
+
+[sub_resource type="BoxMesh" id="BoxMesh_acm7o"]
+size = Vector3(41, 48, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_65svy"]
+size = Vector3(41, 48, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_73qmn"]
+size = Vector3(41, 48, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f6lah"]
+size = Vector3(41, 48, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_brxbo"]
+size = Vector3(0.5, 48, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2gnvn"]
+size = Vector3(0.5, 48, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ir3ej"]
+size = Vector3(0.5, 48, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ylv1k"]
+size = Vector3(0.5, 48, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m2ylk"]
+size = Vector3(41, 0.5, 41)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2dfib"]
+size = Vector3(41, 0.5, 41)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rd8k8"]
+points = PackedVector3Array(-11.7, -0.2, -11.7, 11.7, -0.2, -11.7, 11.7, -0.2, 11.7, -11.7, -0.2, 11.7, -11.7, 0.15186024, -11.7, 11.7, 0.15186024, -11.7, 11.7, 0.15186024, 11.7, -11.7, 0.15186024, 11.7, -11.595, 0.185, -11.595, 11.595, 0.185, -11.595, 11.595, 0.185, 11.595, -11.595, 0.185, 11.595, -11.46, 0.20000005, -11.46, 11.46, 0.20000005, -11.46, 11.46, 0.20000005, 11.46, -11.46, 0.20000005, 11.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(23.4, 3.4051208, 23.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yf5fn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_avoidance"]
+resource_local_to_scene = true
+size = Vector3(0.24, 5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_65svy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_boss_title"]
+shader = ExtResource("16_hologram")
+shader_parameter/hologram_color = Color(0.78, 0.53, 1, 1)
+shader_parameter/echo_color = Color(0.59, 0.3, 1, 1)
+shader_parameter/scanline_strength = 0.19
+shader_parameter/glitch_pixels = 6.0
+
+[node name="Boss_arena" type="Node3D" unique_id=978341569 groups=["battle_arena"]]
+script = ExtResource("1_2lx6c")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1276719608]
+process_mode = 3
+stream = ExtResource("14_music")
+autoplay = true
+bus = &"Music"
+
+[node name="ArenaGeometry" type="Node3D" parent="." unique_id=413035234]
+
+[node name="Floor" type="MeshInstance3D" parent="ArenaGeometry" unique_id=1334050554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+material_override = ExtResource("2_43328")
+mesh = SubResource("BoxMesh_lgkc1")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="ArenaGeometry/Floor" unique_id=1978480257]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaGeometry/Floor/StaticBody3D" unique_id=1304039925]
+shape = SubResource("BoxShape3D_acm7o")
+
+[node name="FloorHazard" type="Area3D" parent="ArenaGeometry/Floor" unique_id=1703703880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="Collision" type="CollisionShape3D" parent="ArenaGeometry/Floor/FloorHazard" unique_id=1386100206]
+shape = SubResource("BoxShape3D_floor_hazard")
+
+[node name="WallNorth" type="MeshInstance3D" parent="ArenaGeometry" unique_id=1728434935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, -20.25)
+material_override = ExtResource("3_7m7ac")
+mesh = SubResource("BoxMesh_acm7o")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="ArenaGeometry/WallNorth" unique_id=1662015978]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaGeometry/WallNorth/StaticBody3D" unique_id=1558591363]
+shape = SubResource("BoxShape3D_65svy")
+
+[node name="WallSouth" type="MeshInstance3D" parent="ArenaGeometry" unique_id=1292568958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, 20.25)
+material_override = ExtResource("3_7m7ac")
+mesh = SubResource("BoxMesh_73qmn")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="ArenaGeometry/WallSouth" unique_id=1143382626]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaGeometry/WallSouth/StaticBody3D" unique_id=495750329]
+shape = SubResource("BoxShape3D_f6lah")
+
+[node name="WallWest" type="MeshInstance3D" parent="ArenaGeometry" unique_id=173164735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 24, 0)
+material_override = ExtResource("3_7m7ac")
+mesh = SubResource("BoxMesh_brxbo")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="ArenaGeometry/WallWest" unique_id=1035997634]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaGeometry/WallWest/StaticBody3D" unique_id=1987493093]
+shape = SubResource("BoxShape3D_2gnvn")
+
+[node name="WallEast" type="MeshInstance3D" parent="ArenaGeometry" unique_id=362916015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 24, 0)
+material_override = ExtResource("3_7m7ac")
+mesh = SubResource("BoxMesh_ir3ej")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="ArenaGeometry/WallEast" unique_id=584224097]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaGeometry/WallEast/StaticBody3D" unique_id=1399106700]
+shape = SubResource("BoxShape3D_ylv1k")
+
+[node name="Ceiling" type="MeshInstance3D" parent="ArenaGeometry" unique_id=1622782685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 48.25, 0)
+material_override = ExtResource("4_ht6dh")
+mesh = SubResource("BoxMesh_m2ylk")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="ArenaGeometry/Ceiling" unique_id=1873841707]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaGeometry/Ceiling/StaticBody3D" unique_id=1219112461]
+shape = SubResource("BoxShape3D_2dfib")
+
+[node name="RingSpotLight" type="SpotLight3D" parent="ArenaGeometry/Ceiling" unique_id=1361846043]
+transform = Transform3D(0.9999959, 0, 0.002860877, -0.002860849, 0.004373533, 0.99998635, -1.2512e-05, -0.99999046, 0.004373515, 0, -0.29, 0)
+light_color = Color(0.9, 0.95, 1, 1)
+light_energy = 24.0
+spot_range = 65.0
+spot_attenuation = 0.65
+spot_angle = 33.0
+spot_angle_attenuation = 0.65
+
+[node name="SpawnSpotLights" type="Node3D" parent="." unique_id=1386924635]
+
+[node name="North" type="SpotLight3D" parent="SpawnSpotLights" unique_id=1608542144]
+transform = Transform3D(1, 0, 0, 0, 0.4472136, 0.8944272, 0, -0.8944272, 0.4472136, 0, 8.3, -14.8)
+light_color = Color(0.88, 0.93, 1, 1)
+light_energy = 3.2
+spot_range = 14.0
+spot_attenuation = 1.05
+spot_angle = 24.0
+spot_angle_attenuation = 0.7
+
+[node name="NorthEast" type="SpotLight3D" parent="SpawnSpotLights" unique_id=1441021279]
+transform = Transform3D(0.70710677, 0.57735026, -0.40824828, 0, 0.57735026, 0.81649655, 0.70710677, -0.57735026, 0.40824828, 14.8, 8.3, -14.8)
+light_color = Color(0.88, 0.93, 1, 1)
+light_energy = 4.2
+spot_range = 14.0
+spot_attenuation = 1.05
+spot_angle = 24.0
+spot_angle_attenuation = 0.7
+
+[node name="East" type="SpotLight3D" parent="SpawnSpotLights" unique_id=1987914017]
+transform = Transform3D(0, 0.8944272, -0.4472136, 0, 0.4472136, 0.8944272, 1, 0, 0, 14.8, 8.3, 0)
+light_color = Color(0.88, 0.93, 1, 1)
+light_energy = 3.2
+spot_range = 14.0
+spot_attenuation = 1.05
+spot_angle = 24.0
+spot_angle_attenuation = 0.7
+
+[node name="SouthEast" type="SpotLight3D" parent="SpawnSpotLights" unique_id=1789712621]
+transform = Transform3D(-0.70710677, 0.57735026, -0.40824828, 0, 0.57735026, 0.81649655, 0.70710677, 0.57735026, -0.40824828, 14.8, 8.3, 14.8)
+light_color = Color(0.88, 0.93, 1, 1)
+light_energy = 4.2
+spot_range = 14.0
+spot_attenuation = 1.05
+spot_angle = 24.0
+spot_angle_attenuation = 0.7
+
+[node name="South" type="SpotLight3D" parent="SpawnSpotLights" unique_id=1102835473]
+transform = Transform3D(-1, 0, 0, 0, 0.4472136, 0.8944272, 0, 0.8944272, -0.4472136, 0, 8.3, 14.8)
+light_color = Color(0.88, 0.93, 1, 1)
+light_energy = 3.2
+spot_range = 14.0
+spot_attenuation = 1.05
+spot_angle = 24.0
+spot_angle_attenuation = 0.7
+
+[node name="SouthWest" type="SpotLight3D" parent="SpawnSpotLights" unique_id=2058866241]
+transform = Transform3D(-0.70710677, -0.57735026, 0.40824828, 0, 0.57735026, 0.81649655, -0.70710677, 0.57735026, -0.40824828, -14.8, 8.3, 14.8)
+light_color = Color(0.88, 0.93, 1, 1)
+light_energy = 4.2
+spot_range = 14.0
+spot_attenuation = 1.05
+spot_angle = 24.0
+spot_angle_attenuation = 0.7
+
+[node name="West" type="SpotLight3D" parent="SpawnSpotLights" unique_id=789293099]
+transform = Transform3D(0, -0.8944272, 0.4472136, 0, 0.4472136, 0.8944272, -1, 0, 0, -14.8, 8.3, 0)
+light_color = Color(0.88, 0.93, 1, 1)
+light_energy = 3.2
+spot_range = 14.0
+spot_attenuation = 1.05
+spot_angle = 24.0
+spot_angle_attenuation = 0.7
+
+[node name="NorthWest" type="SpotLight3D" parent="SpawnSpotLights" unique_id=146314631]
+transform = Transform3D(0.70710677, -0.57735026, 0.40824828, 0, 0.57735026, 0.81649655, -0.70710677, -0.57735026, 0.40824828, -14.8, 8.3, -14.8)
+light_color = Color(0.88, 0.93, 1, 1)
+light_energy = 4.2
+spot_range = 14.0
+spot_attenuation = 1.05
+spot_angle = 24.0
+spot_angle_attenuation = 0.7
+
+[node name="battle_ring" parent="." unique_id=1111571537 node_paths=PackedStringArray("fighting_zone", "ring_barrier", "floor_hazard") instance=ExtResource("5_tsht6")]
+transform = Transform3D(11.7, 0, 0, 0, 2, 0, 0, 0, 11.7, -0.13708115, -0.16186023, -0.2095604)
+script = ExtResource("6_aay7q")
+fighting_zone = NodePath("Area3D")
+ring_barrier = NodePath("../ring_barrier")
+floor_hazard = NodePath("../ArenaGeometry/Floor/FloorHazard")
+
+[node name="PlatformBody" type="AnimatableBody3D" parent="battle_ring" unique_id=2086061670]
+transform = Transform3D(0.08547009, 0, 0, 0, 0.5, 0, 0, 0, 0.08547009, 0, 0, 0)
+sync_to_physics = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="battle_ring/PlatformBody" unique_id=153552530]
+shape = SubResource("ConvexPolygonShape3D_rd8k8")
+
+[node name="CornerMarkers" type="Node3D" parent="battle_ring" unique_id=656852246]
+
+[node name="NorthWest" type="Marker3D" parent="battle_ring/CornerMarkers" unique_id=939092068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8640179, 0.100000024, -0.8640179)
+gizmo_extents = 0.08
+
+[node name="NorthEast" type="Marker3D" parent="battle_ring/CornerMarkers" unique_id=459952312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8640179, 0.100000024, -0.8640179)
+gizmo_extents = 0.08
+
+[node name="SouthWest" type="Marker3D" parent="battle_ring/CornerMarkers" unique_id=286552041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8640179, 0.100000024, 0.8640179)
+gizmo_extents = 0.08
+
+[node name="SouthEast" type="Marker3D" parent="battle_ring/CornerMarkers" unique_id=149554559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8640179, 0.100000024, 0.8640179)
+gizmo_extents = 0.08
+
+[node name="Area3D" type="Area3D" parent="battle_ring" unique_id=2036442140]
+transform = Transform3D(0.08547009, 0, 0, 0, 0.5, 0, 0, 0, 0.08547009, 0, 0.95128024, 0)
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="battle_ring/Area3D" unique_id=82279582]
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="SpawnPoints" type="Node3D" parent="battle_ring" unique_id=499516773]
+
+[node name="North" type="Marker3D" parent="battle_ring/SpawnPoints" unique_id=1354046259]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.100000024, -0.68)
+gizmo_extents = 0.08
+
+[node name="South" type="Marker3D" parent="battle_ring/SpawnPoints" unique_id=265492275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.100000024, 0.68)
+gizmo_extents = 0.08
+
+[node name="ring_barrier" type="Node3D" parent="." unique_id=1518244459 node_paths=PackedStringArray("marker_1", "marker_2", "marker_3", "marker_4")]
+script = ExtResource("7_7f7ab")
+marker_1 = NodePath("../battle_ring/CornerMarkers/NorthWest")
+marker_2 = NodePath("../battle_ring/CornerMarkers/NorthEast")
+marker_3 = NodePath("../battle_ring/CornerMarkers/SouthWest")
+marker_4 = NodePath("../battle_ring/CornerMarkers/SouthEast")
+
+[node name="laser" type="Node3D" parent="ring_barrier" unique_id=2086395949]
+script = ExtResource("8_uhoes")
+
+[node name="RayCast3D" type="RayCast3D" parent="ring_barrier/laser" unique_id=2041357667]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ring_barrier/laser" unique_id=518793902]
+transform = Transform3D(0.06666667, 0, 0, 0, 0.06666667, 0, 0, 0, 0.06666667, -5.0983024, 6.0925417, -3.7888098)
+material_override = ExtResource("9_vvjy2")
+mesh = SubResource("BoxMesh_yf5fn")
+
+[node name="AvoidanceArea" type="Area3D" parent="ring_barrier/laser" unique_id=1231575114]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ring_barrier/laser/AvoidanceArea" unique_id=1211574831]
+shape = SubResource("BoxShape3D_avoidance")
+
+[node name="barrier" type="Node3D" parent="ring_barrier" unique_id=1985202519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.24609, 3.230148, -10.318569)
+script = ExtResource("10_dsdcm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ring_barrier/barrier" unique_id=1859736023]
+transform = Transform3D(0.5, 0, 0, 0, 0.25, 0, 0, 0, 0.5, 0, 0, 0)
+material_override = ExtResource("11_qqgpy")
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="UpperCube" type="MeshInstance3D" parent="ring_barrier/barrier/MeshInstance3D" unique_id=172388979]
+transform = Transform3D(0.6666667, 0, 0, 0, 4, 0, 0, 0, 0.6666667, 0, 2.5, 0)
+material_override = ExtResource("12_18a3d")
+mesh = SubResource("BoxMesh_65svy")
+
+[node name="laser_muzzles" type="Node3D" parent="ring_barrier/barrier" unique_id=376783905]
+
+[node name="Marker3D" type="Marker3D" parent="ring_barrier/barrier/laser_muzzles" unique_id=158562612]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.9, 0.16)
+
+[node name="Marker3D2" type="Marker3D" parent="ring_barrier/barrier/laser_muzzles" unique_id=163414649]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.16, 0.9, 0)
+
+[node name="barrier2" type="Node3D" parent="ring_barrier" unique_id=1076855391]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.971928, 3.230148, -10.318569)
+script = ExtResource("10_dsdcm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ring_barrier/barrier2" unique_id=1189906716]
+transform = Transform3D(0.5, 0, 0, 0, 0.25, 0, 0, 0, 0.5, 0, 0, 0)
+material_override = ExtResource("11_qqgpy")
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="UpperCube" type="MeshInstance3D" parent="ring_barrier/barrier2/MeshInstance3D" unique_id=1202586165]
+transform = Transform3D(0.6666667, 0, 0, 0, 4, 0, 0, 0, 0.6666667, 0, 2.5, 0)
+material_override = ExtResource("12_18a3d")
+mesh = SubResource("BoxMesh_65svy")
+
+[node name="laser_muzzles" type="Node3D" parent="ring_barrier/barrier2" unique_id=1472098582]
+
+[node name="Marker3D" type="Marker3D" parent="ring_barrier/barrier2/laser_muzzles" unique_id=800208795]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.9, 0.16)
+
+[node name="Marker3D2" type="Marker3D" parent="ring_barrier/barrier2/laser_muzzles" unique_id=922941430]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.16, 0.9, 0)
+
+[node name="barrier3" type="Node3D" parent="ring_barrier" unique_id=1772949013]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.24609, 3.230148, 9.899449)
+script = ExtResource("10_dsdcm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ring_barrier/barrier3" unique_id=1847611175]
+transform = Transform3D(0.5, 0, 0, 0, 0.25, 0, 0, 0, 0.5, 0, 0, 0)
+material_override = ExtResource("11_qqgpy")
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="UpperCube" type="MeshInstance3D" parent="ring_barrier/barrier3/MeshInstance3D" unique_id=941560693]
+transform = Transform3D(0.6666667, 0, 0, 0, 4, 0, 0, 0, 0.6666667, 0, 2.5, 0)
+material_override = ExtResource("12_18a3d")
+mesh = SubResource("BoxMesh_65svy")
+
+[node name="laser_muzzles" type="Node3D" parent="ring_barrier/barrier3" unique_id=913005825]
+
+[node name="Marker3D" type="Marker3D" parent="ring_barrier/barrier3/laser_muzzles" unique_id=694899604]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.9, 0.16)
+
+[node name="Marker3D2" type="Marker3D" parent="ring_barrier/barrier3/laser_muzzles" unique_id=1190551641]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.16, 0.9, 0)
+
+[node name="barrier4" type="Node3D" parent="ring_barrier" unique_id=1213023053]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.971928, 3.230148, 9.899449)
+script = ExtResource("10_dsdcm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ring_barrier/barrier4" unique_id=329308777]
+transform = Transform3D(0.5, 0, 0, 0, 0.25, 0, 0, 0, 0.5, 0, 0, 0)
+material_override = ExtResource("11_qqgpy")
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="UpperCube" type="MeshInstance3D" parent="ring_barrier/barrier4/MeshInstance3D" unique_id=49776281]
+transform = Transform3D(0.6666667, 0, 0, 0, 4, 0, 0, 0, 0.6666667, 0, 2.5, 0)
+material_override = ExtResource("12_18a3d")
+mesh = SubResource("BoxMesh_65svy")
+
+[node name="laser_muzzles" type="Node3D" parent="ring_barrier/barrier4" unique_id=2117621483]
+
+[node name="Marker3D" type="Marker3D" parent="ring_barrier/barrier4/laser_muzzles" unique_id=1092823028]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.9, 0.16)
+
+[node name="Marker3D2" type="Marker3D" parent="ring_barrier/barrier4/laser_muzzles" unique_id=993885452]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.16, 0.9, 0)
+
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=140874222]
+
+[node name="North" type="Node3D" parent="SpawnPoints" unique_id=1227763018]
+
+[node name="player_spawn" type="Marker3D" parent="SpawnPoints/North" unique_id=405350461]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -18.5)
+gizmo_extents = 0.5
+
+[node name="South" type="Node3D" parent="SpawnPoints" unique_id=1590287665]
+
+[node name="Boss_spawn" type="Marker3D" parent="SpawnPoints/South" unique_id=1630683182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18.5)
+gizmo_extents = 0.5
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1412350758 node_paths=PackedStringArray("fighting_zones")]
+script = ExtResource("13_s2822")
+fighting_zones = [NodePath("../battle_ring/Area3D")]
+
+[node name="BossHUD" type="CanvasLayer" parent="." unique_id=1948002010]
+layer = 2
+
+[node name="BossHealthBar" type="Control" parent="BossHUD" unique_id=405220490]
+layout_mode = 3
+anchor_left = 0.2
+anchor_right = 0.8
+offset_top = 16.0
+offset_bottom = 64.0
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("15_boss_health")
+
+[node name="BossTitle" type="Label" parent="BossHUD/BossHealthBar" unique_id=1915553906]
+material = SubResource("ShaderMaterial_boss_title")
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 50.0
+offset_bottom = 87.0
+theme_override_font_sizes/font_size = 28
+text = "Fighting maseter"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CombatGuide" parent="BossHUD" unique_id=940303449 instance=ExtResource("17_combat_guide")]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -72.0
+offset_right = 220.0
+offset_bottom = 90.0
+window_title = "Combat Tutorial"
+status_color = 3

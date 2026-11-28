@@ -1,0 +1,10 @@
+[gd_resource type="GradientTexture2D" format=3 uid="uid://dk6aqol3ryrbt"]
+
+[ext_resource type="Gradient" uid="uid://c3aq6n2bk4mrd" path="res://assets/textures/ui/cyber_button_line_gradient.tres" id="1_x0emw"]
+
+[resource]
+gradient = ExtResource("1_x0emw")
+width = 112
+height = 80
+fill_to = Vector2(0.095, 0.13)
+repeat = 1

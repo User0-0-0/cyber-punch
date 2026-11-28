@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://blomo8xg2s6jn"]
+
+[ext_resource type="Script" uid="uid://0edmyffse236" path="res://scripts/save_menu.gd" id="1_vf45j"]
+[ext_resource type="PackedScene" path="res://scences/save_slot.tscn" id="2_slot"]
+
+[node name="save_menu" type="Control" unique_id=1995222345]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vf45j")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=529618158]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.0627451, 0.078431375, 0.12156863, 1)
+
+[node name="SaveHeader" type="VBoxContainer" parent="." unique_id=2103012172]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 504.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="MenuTitle" type="Label" parent="SaveHeader" unique_id=1149649474]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.68, 0.74, 1)
+theme_override_font_sizes/font_size = 28
+text = "save Menu"
+
+[node name="SlotTitle" type="Label" parent="SaveHeader" unique_id=1331422517]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 64
+text = "Slot "
+
+[node name="Divider" type="ColorRect" parent="SaveHeader" unique_id=335643214]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.42, 0.8, 1, 0.48)
+
+[node name="SaveContent" type="HBoxContainer" parent="." unique_id=919921870]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 190.0
+offset_right = -24.0
+offset_bottom = -24.0
+theme_override_constants/separation = 32
+
+[node name="SaveCards" type="VBoxContainer" parent="SaveContent" unique_id=2019357252]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.65
+theme_override_constants/separation = 12
+
+[node name="Slot1" parent="SaveContent/SaveCards" unique_id=542099135 instance=ExtResource("2_slot")]
+layout_mode = 2
+
+[node name="Slot2" parent="SaveContent/SaveCards" unique_id=2037702049 instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_number = 2
+
+[node name="Slot3" parent="SaveContent/SaveCards" unique_id=14064383 instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_number = 3
+
+[node name="ColumnDivider" type="VSeparator" parent="SaveContent" unique_id=658882993]
+layout_mode = 2
+
+[node name="SaveDetails" type="VBoxContainer" parent="SaveContent" unique_id=1652036406]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="DetailsTitle" type="Label" parent="SaveContent/SaveDetails" unique_id=125359102]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Save details"
+
+[node name="DetailsStatus" type="Label" parent="SaveContent/SaveDetails" unique_id=521964983]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.68, 0.74, 1)
+text = "No save selected"
+autowrap_mode = 3
+
+[node name="DetailsLevel" type="Label" parent="SaveContent/SaveDetails"]
+layout_mode = 2
+text = "Level: ???"
+autowrap_mode = 3
+
+[node name="DetailsStyle" type="Label" parent="SaveContent/SaveDetails"]
+layout_mode = 2
+text = "Style: ???"
+autowrap_mode = 3
+
+[node name="SaveButton" type="Button" parent="SaveContent/SaveDetails" unique_id=1306425752]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Save"
+
+[node name="LoadButton" type="Button" parent="SaveContent/SaveDetails" unique_id=1264000094]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Load"

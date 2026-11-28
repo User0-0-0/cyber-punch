@@ -1,0 +1,44 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bfjsduf0wcra"]
+
+[ext_resource type="Shader" uid="uid://cubonkyja70kg" path="res://assets/shaders/arena/M_WallCircuitCorners.gdshader" id="1_efl31"]
+
+[resource]
+resource_name = "M_WallCircuit"
+render_priority = 0
+shader = ExtResource("1_efl31")
+shader_parameter/cell_size = 1.0
+shader_parameter/grid_offset = Vector2(0, 0)
+shader_parameter/floor_y = 0.0
+shader_parameter/wall_height = 48.0
+shader_parameter/wall_start = -20.0
+shader_parameter/wall_span = 40.0
+shader_parameter/top_clearance_cells = 8
+shader_parameter/min_width_cells = 4
+shader_parameter/max_width_cells = 10
+shader_parameter/min_height_cells = 16
+shader_parameter/max_height_cells = 40
+shader_parameter/pattern_seed = 7.0
+shader_parameter/border_width = 0.025
+shader_parameter/trace_width = 0.018
+shader_parameter/bend_size = 0.35
+shader_parameter/terminal_radius = 0.045
+shader_parameter/halo_radius = 0.08
+shader_parameter/halo_strength = 0.22
+shader_parameter/base_color = Color(0.012, 0.02, 0.035, 1)
+shader_parameter/neon_color = Color(0, 0.65, 1, 1)
+shader_parameter/terminal_color = Color(0.3, 0.9, 1, 1)
+shader_parameter/neon_energy = 1.6
+shader_parameter/terminal_energy = 3.0
+shader_parameter/pulse_speed = 1.4
+shader_parameter/pulse_spacing = 4.0
+shader_parameter/pulse_length = 0.6
+shader_parameter/pulse_energy = 5.0
+shader_parameter/trace_idle_energy = 0.55
+shader_parameter/flicker_enabled = true
+shader_parameter/flicker_speed = 0.8
+shader_parameter/flicker_strength = 0.45
+shader_parameter/depth_layers = 4
+shader_parameter/layer_spacing = 2.0
+shader_parameter/depth_strength = 0.22
+shader_parameter/depth_falloff = 0.6
+shader_parameter/void_background = 0.015

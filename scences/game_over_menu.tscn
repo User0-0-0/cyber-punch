@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://dsm4iva1ngbom"]
+
+[ext_resource type="Script" path="res://scripts/game_over_menu.gd" id="1_menu"]
+[ext_resource type="Shader" uid="uid://35jk4kwet4i5" path="res://assets/shaders/arena/M_CeilingPyramid.gdshader" id="2_pyramid"]
+[ext_resource type="Shader" uid="uid://dl8s4nlliu822" path="res://assets/shaders/ui/hologram_text.gdshader" id="3_glitch"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pyramid"]
+shader = ExtResource("2_pyramid")
+shader_parameter/pyramid_half_size = Vector2(23, 23)
+shader_parameter/step_count = 8
+shader_parameter/pyramid_depth = 16.0
+shader_parameter/base_color = Color(0.023, 0.008, 0.045, 1)
+shader_parameter/terrace_color = Color(0.19, 0.061, 0.31, 1)
+shader_parameter/edge_color = Color(0.66, 0.24, 1, 1)
+shader_parameter/edge_width = 0.09
+shader_parameter/edge_energy = 0.7
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pyramid"]
+material = SubResource("ShaderMaterial_pyramid")
+size = Vector2(140, 140)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_title"]
+shader = ExtResource("3_glitch")
+shader_parameter/hologram_color = Color(1, 0.17, 0.25, 1)
+shader_parameter/echo_color = Color(1, 0.35, 0.45, 1)
+shader_parameter/scanline_strength = 0.19
+shader_parameter/glitch_pixels = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+content_margin_left = 28.0
+content_margin_top = 15.0
+content_margin_right = 28.0
+content_margin_bottom = 15.0
+bg_color = Color(0.1, 0.014, 0.04, 1)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.93, 0.22, 0.36, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
+bg_color = Color(0.23, 0.027, 0.075, 1)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.32, 0.46, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_focus"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.56, 0.65, 0.75)
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[node name="Game_Over_menu" type="Control" unique_id=866474211]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="PyramidBackground" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="PyramidViewport" type="SubViewport" parent="PyramidBackground"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="Pyramid" type="MeshInstance3D" parent="PyramidBackground/PyramidViewport"]
+rotation = Vector3(3.1415927, 0, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_pyramid")
+
+[node name="Camera" type="Camera3D" parent="PyramidBackground/PyramidViewport"]
+position = Vector3(0, -25, 0)
+rotation = Vector3(1.5707964, 0, 0)
+current = true
+fov = 60.0
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.031, 0.008, 0.052, 0.2)
+
+[node name="Layout" type="CenterContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.08
+anchor_top = 0.15
+anchor_right = 0.92
+anchor_bottom = 0.85
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 38
+
+[node name="Title" type="Label" parent="Layout/Content"]
+material = SubResource("ShaderMaterial_title")
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 76
+text = "Congratulations"
+horizontal_alignment = 1
+
+[node name="QuitButton" type="Button" parent="Layout/Content"]
+custom_minimum_size = Vector2(278, 58)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.74, 0.8, 1)
+theme_override_colors/font_focus_color = Color(1, 0.74, 0.8, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+text = "Quit to the main menu"
