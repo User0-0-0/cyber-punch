@@ -1,6 +1,6 @@
-main contorls:
+main contorls: \n
 
-move - WASD
+move - WASD\n
 basic attacks - left and right mouse buttons
 heavy attack - middle mouse button
 dodge - ctrl
