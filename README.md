@@ -1,21 +1,26 @@
-main contorls:
+## 🎮 Controls
 
-move - WASD
-basic attacks - left and right mouse buttons
-heavy attack - middle mouse button
-dodge - ctrl
-blcok - shift
+| Action | Input |
+| --- | --- |
+| Move | `W` `A` `S` `D` |
+| Basic attacks | Left or right mouse button |
+| Heavy attack | Middle mouse button (click the scroll wheel) |
+| Dodge | `Ctrl` |
+| Block | `Shift` |
 
-Assets:
+## 🎵 Asset Credits
 
-music:
-https://pixabay.com/music/synthwave-synthwave-593074/
-https://pixabay.com/music/synth-pop-synthwave-no-copyright-630654/
-https://pixabay.com/music/synthwave-mysterious-sci-fi-synthwave-633622/
-https://pixabay.com/music/synthwave-neon-shadows-synthwave-music-384111/
+### Music
 
-SFX:
-https://mixkit.co/
+- [Synthwave](https://pixabay.com/music/synthwave-synthwave-593074/) — Pixabay
+- [Synthwave No Copyright](https://pixabay.com/music/synth-pop-synthwave-no-copyright-630654/) — Pixabay
+- [Mysterious Sci-Fi Synthwave](https://pixabay.com/music/synthwave-mysterious-sci-fi-synthwave-633622/) — Pixabay
+- [Neon Shadows – Synthwave Music](https://pixabay.com/music/synthwave-neon-shadows-synthwave-music-384111/) — Pixabay
 
-Character model:
-https://sketchfab.com/3d-models/manny--unreal--engine-5-ce65361d16b8412cb7271bfd13124348
+### Sound Effects
+
+- [Mixkit](https://mixkit.co/)
+
+### Character Model
+
+- [Manny – Unreal Engine 5](https://sketchfab.com/3d-models/manny--unreal--engine-5-ce65361d16b8412cb7271bfd13124348) — Sketchfab
