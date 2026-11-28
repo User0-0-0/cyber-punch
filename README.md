@@ -13,8 +13,8 @@
 ### Music
 
 - [Synthwave](https://pixabay.com/music/synthwave-synthwave-593074/) — Pixabay
-- [Synthwave No Copyright](https://pixabay.com/music/synth-pop-synthwave-no-copyright-630654/) — Pixabay
-- [Mysterious Sci-Fi Synthwave](https://pixabay.com/music/synthwave-mysterious-sci-fi-synthwave-633622/) — Pixabay
+- [Synthwave](https://pixabay.com/music/synth-pop-synthwave-no-copyright-630654/) — Pixabay
+- [Sci-Fi Synthwave](https://pixabay.com/music/synthwave-mysterious-sci-fi-synthwave-633622/) — Pixabay
 - [Neon Shadows – Synthwave Music](https://pixabay.com/music/synthwave-neon-shadows-synthwave-music-384111/) — Pixabay
 
 ### Sound Effects
