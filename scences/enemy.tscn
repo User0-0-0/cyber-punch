@@ -42,9 +42,6 @@ height = 0.34118652
 radius = 0.075
 height = 0.38
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_enemy_health"]
-viewport_path = NodePath("HP_bar/SubViewport")
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_enemy_health_track"]
 bg_color = Color(0.05, 0.008, 0.085, 0.92)
 border_width_left = 4
@@ -365,7 +362,6 @@ visible = false
 cast_shadow = 0
 pixel_size = 0.003
 billboard = 1
-texture = SubResource("ViewportTexture_enemy_health")
 
 [node name="SubViewport" type="SubViewport" parent="HP_bar" unique_id=1547921109]
 disable_3d = true

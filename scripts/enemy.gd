@@ -75,6 +75,7 @@ const COMBAT_ACTIONS: Dictionary[State, StringName] = {
 @onready var _proximity := $RayCast
 @onready var _color_changer: ColorChanger = $Color_changer
 @onready var _health_bar: Sprite3D = $HP_bar
+@onready var _health_viewport: SubViewport = $HP_bar/SubViewport
 @onready var _health_fill: ProgressBar = $HP_bar/SubViewport/Health/Track/Fill
 
 
@@ -119,6 +120,7 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	_health_bar.texture = _health_viewport.get_texture()
 	if is_boss:
 		_health_bar.hide()
 		_color_changer.tint_target = ColorChanger.TintTarget.SECOND
