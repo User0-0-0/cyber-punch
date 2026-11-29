@@ -26,6 +26,6 @@
 - [Manny – Unreal Engine 5](https://sketchfab.com/3d-models/manny--unreal--engine-5-ce65361d16b8412cb7271bfd13124348) — Sketchfab
 
 
-### Character Model 🎮
+### Game 🎮
 
 - [Game](https://katanaway.itch.io/cyber-punch) — itch.io
